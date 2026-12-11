@@ -1,0 +1,104 @@
+/* XP 设备讲解助手 - 存储与数据访问
+ * 内置内容：扩展包内 data/guide.zh.json + data/pages/*.md（说明书提取）。
+ * 用户补充：chrome.storage.local，按设备 host 命名空间隔离，可导出/导入。
+ */
+(function () {
+  'use strict';
+  var LG = window.LG = window.LG || {};
+
+  var CUSTOM_KEY = 'xp-guide-custom-v1';
+  var PREF_KEY = 'xp-guide-pref-v1';
+  var builtIn = null;
+
+  function storageGet(key) {
+    return new Promise(function (resolve) {
+      try {
+        chrome.storage.local.get(key, function (r) { resolve(r && r[key]); });
+      } catch (e) { resolve(undefined); }
+    });
+  }
+  function storageSet(key, value) {
+    return new Promise(function (resolve) {
+      try { chrome.storage.local.set({ [key]: value }, resolve); }
+      catch (e) { resolve(); }
+    });
+  }
+
+  LG.store = {
+    loadBuiltIn: function () {
+      if (builtIn) return Promise.resolve(builtIn);
+      return fetch(chrome.runtime.getURL('data/guide.zh.json'))
+        .then(function (r) { return r.json(); })
+        .then(function (j) { builtIn = j; return j; });
+    },
+
+    // 用户自定义按 host 隔离：{ "<host>": { "<page>": {doc, summary, items} } }
+    getCustomAll: function () {
+      return storageGet(CUSTOM_KEY).then(function (v) { return v || {}; });
+    },
+    getCustom: function (page) {
+      return this.getCustomAll().then(function (all) {
+        return (all[location.host] || {})[page] || {};
+      });
+    },
+    setCustom: function (page, patch) {
+      var self = this;
+      return this.getCustomAll().then(function (all) {
+        all[location.host] = all[location.host] || {};
+        var cur = all[location.host][page] || {};
+        Object.keys(patch).forEach(function (k) { cur[k] = patch[k]; });
+        all[location.host][page] = cur;
+        return storageSet(CUSTOM_KEY, all);
+      });
+    },
+    importCustom: function (json) {
+      var all = json && typeof json === 'object' ? json : {};
+      return storageSet(CUSTOM_KEY, all);
+    },
+
+    getPref: function () {
+      return storageGet(PREF_KEY).then(function (v) { return v || {}; });
+    },
+    setPref: function (patch) {
+      return this.getPref().then(function (p) {
+        Object.keys(patch).forEach(function (k) { p[k] = patch[k]; });
+        return storageSet(PREF_KEY, p);
+      });
+    },
+
+    // 合并内置与用户补充：doc/summary 用户优先，items 追加（用户项排后，命中优先）
+    getPage: function (page) {
+      var self = this;
+      return this.loadBuiltIn().then(function (bi) {
+        var base = (bi.pages || {})[page] || {};
+        return self.getCustom(page).then(function (custom) {
+          return {
+            title: custom.title || base.title || page,
+            summary: custom.summary !== undefined ? custom.summary : (base.summary || ''),
+            doc: custom.doc !== undefined ? custom.doc : null, // 用户编辑的正文原文
+            docPath: base.doc || null,                          // 内置正文文件路径
+            items: (base.items || []).concat(custom.items || []),
+            steps: base.steps || [],
+            related: base.related || [],
+            attachments: base.attachments || []
+          };
+        });
+      });
+    },
+
+    // 取正文 Markdown：优先用户编辑，其次内置文件
+    getDoc: function (pageInfo) {
+      if (pageInfo.doc !== null && pageInfo.doc !== undefined) {
+        return Promise.resolve(pageInfo.doc);
+      }
+      if (!pageInfo.docPath) return Promise.resolve('');
+      return fetch(chrome.runtime.getURL('data/' + pageInfo.docPath))
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .catch(function () { return ''; });
+    },
+
+    getHome: function () {
+      return this.loadBuiltIn().then(function (bi) { return bi.home || null; });
+    }
+  };
+})();

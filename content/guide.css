@@ -1,0 +1,161 @@
+/* XP 设备讲解助手 - 样式（Argon 同语言，全部 lg- 前缀隔离） */
+
+/* ---------- 推挤布局：面板占位，绝不遮挡设备页面 ---------- */
+body.lg-on { overflow: hidden !important; }
+body.lg-on .main { display: flex; flex-direction: row; height: 100vh; }
+body.lg-on .main-right { flex: 1 1 auto; min-width: 0; height: 100%; overflow-y: auto; }
+
+body.lg-on.lg-bottom { display: flex; flex-direction: column; height: 100vh; }
+body.lg-on.lg-bottom .main { flex: 1 1 auto; min-height: 0; height: auto; }
+
+#lg-dock {
+  position: relative; background: #fff; z-index: 900;
+  display: flex; flex-direction: column;
+  font: 14px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #32325d;
+}
+body.lg-right #lg-dock {
+  flex: 0 0 auto; order: 3; height: 100vh;
+  border-left: 1px solid #e9ecef; box-shadow: -8px 0 24px rgba(50, 50, 93, .06);
+}
+body.lg-bottom #lg-dock {
+  flex: 0 0 auto; width: 100%;
+  border-top: 1px solid #e9ecef; box-shadow: 0 -8px 24px rgba(50, 50, 93, .08);
+}
+
+/* 拖拽调整大小 */
+.lg-resize { position: absolute; z-index: 10; background: transparent; }
+body.lg-right #lg-dock .lg-resize { left: -3px; top: 0; bottom: 0; width: 7px; cursor: ew-resize; }
+body.lg-bottom #lg-dock .lg-resize { top: -3px; left: 0; right: 0; height: 7px; cursor: ns-resize; }
+.lg-resize:hover { background: rgba(94, 114, 228, .35); }
+
+/* ---------- 面板骨架 ---------- */
+.lg-panel-root { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.lg-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px 8px;
+}
+.lg-title { font-size: 16px; font-weight: 600; color: #5e72e4; }
+.lg-head-btns { white-space: nowrap; }
+.lg-btn {
+  border: 0; border-radius: 6px; padding: 4px 14px; cursor: pointer;
+  background: #5e72e4; color: #fff; font-size: 12px; margin-left: 6px;
+  transition: background .15s;
+}
+.lg-btn:hover { background: #4a5fc9; }
+.lg-btn.lg-plain { background: #f4f5f7; color: #525f7f; }
+.lg-btn.lg-plain:hover { background: #e9ecef; }
+.lg-btn.lg-tour { margin: 4px 16px 0; padding: 8px 14px; font-size: 13px; }
+
+.lg-searchbox { position: relative; padding: 4px 16px 8px; }
+.lg-searchbox input {
+  width: 100%; box-sizing: border-box; border: 1px solid #dee2e6; border-radius: 6px;
+  padding: 7px 10px; font-size: 13px; outline: none;
+}
+.lg-searchbox input:focus { border-color: #5e72e4; }
+.lg-search-results {
+  display: none; position: absolute; left: 16px; right: 16px; top: 100%; z-index: 20;
+  background: #fff; border: 1px solid #e9ecef; border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12); max-height: 300px; overflow: auto;
+}
+.lg-search-item { padding: 8px 12px; cursor: pointer; font-size: 13px; }
+.lg-search-item:hover { background: #f6f9fc; }
+.lg-search-path { display: block; font-size: 11px; color: #8898aa; }
+.lg-search-none { padding: 10px 12px; color: #8898aa; font-size: 13px; }
+
+.lg-body { flex: 1 1 auto; overflow-y: auto; padding: 8px 16px 12px; min-height: 0; }
+.lg-summary { color: #525f7f; background: #f6f9fc; border: 1px solid #e4e9fb; padding: 8px 12px; border-radius: 6px; }
+.lg-empty { color: #8898aa; }
+.lg-sec { font-weight: 600; margin: 14px 0 6px; color: #32325d; }
+.lg-items { margin: 0; padding-left: 18px; }
+.lg-items li { cursor: pointer; color: #11cdef; margin: 2px 0; }
+.lg-items li:hover { text-decoration: underline; }
+.lg-related .lg-rel {
+  display: inline-block; margin: 0 8px 6px 0; padding: 3px 12px; border-radius: 20px;
+  background: #f4f5f7; color: #5e72e4; cursor: pointer; font-size: 12px;
+}
+.lg-related .lg-rel:hover { background: #e9ecfb; }
+.lg-attach { display: block; margin: 10px 0; color: #5e72e4; text-decoration: none; }
+.lg-attach:hover { text-decoration: underline; }
+.lg-foot { padding: 10px 16px; border-top: 1px solid #f0f1f5; text-align: right; }
+
+/* ---------- Markdown 正文排版 ---------- */
+.lg-doc h1 { font-size: 18px; margin: 14px 0 8px; }
+.lg-doc h2 { font-size: 16px; margin: 14px 0 6px; color: #5e72e4; }
+.lg-doc h3, .lg-doc h4, .lg-doc h5 { font-size: 14px; margin: 12px 0 4px; }
+.lg-doc p { margin: 6px 0; }
+.lg-doc ul, .lg-doc ol { padding-left: 20px; margin: 6px 0; }
+.lg-doc li { margin: 3px 0; }
+.lg-doc table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 8px 0; }
+.lg-doc th, .lg-doc td { border: 1px solid #e9ecef; padding: 5px 8px; text-align: left; }
+.lg-doc th { background: #f6f9fc; }
+.lg-doc blockquote {
+  margin: 8px 0; padding: 8px 12px; border: 1px solid #f6d9cf;
+  background: #fff8f5; color: #ad4e3a; border-radius: 6px;
+}
+.lg-doc code { background: #f4f5f7; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.lg-doc img { max-width: 100%; border-radius: 6px; }
+.lg-doc a { color: #5e72e4; }
+
+/* ---------- logo 状态 ---------- */
+.lg-badge {
+  position: absolute; top: 0; right: 0; width: 16px; height: 16px; border-radius: 50%;
+  background: #2dce89; color: #fff; font-size: 11px; line-height: 16px; text-align: center;
+  box-shadow: 0 0 0 2px #fff; z-index: 9;
+}
+body.lg-on a.brand img, body.lg-on a.brand {
+  filter: invert(36%) sepia(97%) saturate(900%) hue-rotate(205deg) brightness(95%) contrast(95%);
+}
+body.lg-on .lg-badge { background: #5e72e4; }
+
+/* ---------- Toast 与常驻提示条 ---------- */
+.lg-toast {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 100002;
+  background: #32325d; color: #fff; padding: 10px 22px; border-radius: 24px;
+  font-size: 13px; box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+  opacity: 1; transition: opacity .3s; max-width: 80vw;
+}
+.lg-toast.lg-fade { opacity: 0; }
+.lg-topbanner {
+  background: #eef0fd; color: #5e72e4; font-size: 12px; padding: 6px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.lg-topbanner-exit { color: #8898aa; }
+
+/* ---------- 元素高亮与气泡 ---------- */
+body.lg-on #maincontent, body.lg-on #maincontent * { cursor: help; }
+body.lg-on .lg-mark { outline: 2px dashed #fb6340 !important; outline-offset: 2px; }
+.lg-tip {
+  position: fixed; max-width: 340px; background: #32325d; color: #fff; border-radius: 10px;
+  padding: 12px 14px; z-index: 100001; box-shadow: 0 8px 30px rgba(0, 0, 0, .3);
+  font-size: 13px; line-height: 1.7;
+}
+.lg-tip-text { white-space: pre-wrap; word-break: break-word; }
+.lg-tip-actions { margin-top: 8px; text-align: right; }
+.lg-tip .lg-btn.lg-plain { background: #45486b; color: #fff; }
+.lg-tip-editor {
+  width: 100%; box-sizing: border-box; min-height: 100px; margin-top: 8px;
+  background: #45486b; color: #fff; border: 1px solid #5a5f87; border-radius: 6px;
+  padding: 8px; font-size: 13px; resize: vertical;
+}
+#lg-editor {
+  width: 100%; box-sizing: border-box; min-height: 320px; height: 100%;
+  border: 1px solid #dee2e6; border-radius: 8px; padding: 10px;
+  font: 13px/1.7 Consolas, "Courier New", monospace; color: #32325d; resize: none;
+}
+
+/* ---------- driver.js 弹卡主题（Argon 风覆盖） ---------- */
+.driver-popover {
+  border-radius: 10px; box-shadow: 0 12px 40px rgba(50, 50, 93, .25);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  max-width: 360px;
+}
+.driver-popover-title { font-size: 15px; color: #5e72e4; }
+.driver-popover-description { font-size: 13px; line-height: 1.8; color: #525f7f; }
+.driver-popover-next-btn, .driver-popover-prev-btn {
+  background: #5e72e4 !important; color: #fff !important; border: 0 !important;
+  border-radius: 6px !important; text-shadow: none !important; font-size: 12px !important;
+}
+.driver-popover-prev-btn { background: #f4f5f7 !important; color: #525f7f !important; }
+.driver-popover-close-btn { color: #8898aa; }
+.driver-popover-progress-text { color: #8898aa; font-size: 12px; }

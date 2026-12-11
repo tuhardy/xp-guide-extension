@@ -1,0 +1,635 @@
+{
+  "pages": {
+    "admin/gateway/statusInfo": {
+      "title": "状态信息",
+      "summary": "查看设备当前状态，包括基本状态、WAN口状态、License信息，见图4.3.1-1",
+      "doc": "pages/gateway-status.md",
+      "related": []
+    },
+    "admin/gateway/administrators/user": {
+      "title": "管理员（用户与角色）",
+      "summary": "1. 用户列表，可新增、编辑、删除用户",
+      "doc": "pages/gateway-admin.md",
+      "related": [
+        {
+          "page": "admin/gateway/administrators/role",
+          "title": "管理员（用户与角色）"
+        }
+      ]
+    },
+    "admin/gateway/administrators/role": {
+      "title": "管理员（用户与角色）",
+      "summary": "1. 用户列表，可新增、编辑、删除用户",
+      "doc": "pages/gateway-admin.md",
+      "related": [
+        {
+          "page": "admin/gateway/administrators/user",
+          "title": "管理员（用户与角色）"
+        }
+      ]
+    },
+    "admin/gateway/gatewaySet/networkSet": {
+      "title": "网关设置（网络与高级）",
+      "summary": "（1）网络设置",
+      "doc": "pages/gateway-network.md",
+      "related": [
+        {
+          "page": "admin/gateway/gatewaySet/advanced_setting",
+          "title": "网关设置（网络与高级）"
+        }
+      ]
+    },
+    "admin/gateway/gatewaySet/advanced_setting": {
+      "title": "网关设置（网络与高级）",
+      "summary": "（1）网络设置",
+      "doc": "pages/gateway-network.md",
+      "related": [
+        {
+          "page": "admin/gateway/gatewaySet/networkSet",
+          "title": "网关设置（网络与高级）"
+        }
+      ]
+    },
+    "admin/gateway/systemVersion/systemUpgrade": {
+      "title": "系统版本（升级/备份/License）",
+      "summary": "（1）系统升级",
+      "doc": "pages/gateway-version.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemVersion/backups_reduction",
+          "title": "系统版本（升级/备份/License）"
+        },
+        {
+          "page": "admin/gateway/systemVersion/licenseUpdate",
+          "title": "系统版本（升级/备份/License）"
+        }
+      ]
+    },
+    "admin/gateway/systemVersion/backups_reduction": {
+      "title": "系统版本（升级/备份/License）",
+      "summary": "（1）系统升级",
+      "doc": "pages/gateway-version.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemVersion/systemUpgrade",
+          "title": "系统版本（升级/备份/License）"
+        },
+        {
+          "page": "admin/gateway/systemVersion/licenseUpdate",
+          "title": "系统版本（升级/备份/License）"
+        }
+      ]
+    },
+    "admin/gateway/systemVersion/licenseUpdate": {
+      "title": "系统版本（升级/备份/License）",
+      "summary": "（1）系统升级",
+      "doc": "pages/gateway-version.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemVersion/systemUpgrade",
+          "title": "系统版本（升级/备份/License）"
+        },
+        {
+          "page": "admin/gateway/systemVersion/backups_reduction",
+          "title": "系统版本（升级/备份/License）"
+        }
+      ]
+    },
+    "admin/gateway/systemTools/ping": {
+      "title": "系统工具（PING/抓包/自检）",
+      "summary": "（1）PING",
+      "doc": "pages/gateway-tools.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemTools/network_packet_capture",
+          "title": "系统工具（PING/抓包/自检）"
+        },
+        {
+          "page": "admin/gateway/systemTools/selfInspection",
+          "title": "系统工具（PING/抓包/自检）"
+        }
+      ]
+    },
+    "admin/gateway/systemTools/network_packet_capture": {
+      "title": "系统工具（PING/抓包/自检）",
+      "summary": "（1）PING",
+      "doc": "pages/gateway-tools.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemTools/ping",
+          "title": "系统工具（PING/抓包/自检）"
+        },
+        {
+          "page": "admin/gateway/systemTools/selfInspection",
+          "title": "系统工具（PING/抓包/自检）"
+        }
+      ]
+    },
+    "admin/gateway/systemTools/selfInspection": {
+      "title": "系统工具（PING/抓包/自检）",
+      "summary": "（1）PING",
+      "doc": "pages/gateway-tools.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemTools/ping",
+          "title": "系统工具（PING/抓包/自检）"
+        },
+        {
+          "page": "admin/gateway/systemTools/network_packet_capture",
+          "title": "系统工具（PING/抓包/自检）"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/warn_log": {
+      "title": "系统日志（告警/日志/监控）",
+      "summary": "（1）告警",
+      "doc": "pages/gateway-logs.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/log_file",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_set",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/cpu",
+          "title": "系统日志（告警/日志/监控）"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/log_file": {
+      "title": "系统日志（告警/日志/监控）",
+      "summary": "（1）告警",
+      "doc": "pages/gateway-logs.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/warn_log",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_set",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/cpu",
+          "title": "系统日志（告警/日志/监控）"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/log_set": {
+      "title": "系统日志（告警/日志/监控）",
+      "summary": "（1）告警",
+      "doc": "pages/gateway-logs.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/warn_log",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_file",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/cpu",
+          "title": "系统日志（告警/日志/监控）"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/cpu": {
+      "title": "系统日志（告警/日志/监控）",
+      "summary": "（1）告警",
+      "doc": "pages/gateway-logs.md",
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/warn_log",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_file",
+          "title": "系统日志（告警/日志/监控）"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_set",
+          "title": "系统日志（告警/日志/监控）"
+        }
+      ]
+    },
+    "admin/gateway/restart": {
+      "title": "系统重启",
+      "summary": "重启，可配置设备重启功能，如定时重启或手动重启设备，见图4.3.7-1",
+      "doc": "pages/gateway-restart.md",
+      "related": []
+    },
+    "admin/terminal/portStatus": {
+      "title": "端口状态",
+      "summary": "可查看所有端口状态，见图4.4.1-1",
+      "doc": "pages/terminal-port-status.md",
+      "related": []
+    },
+    "admin/terminal/portSet/function_set": {
+      "title": "端口设置",
+      "summary": "（1）功能设置",
+      "doc": "pages/terminal-port-set.md",
+      "related": []
+    },
+    "admin/terminal/imeiSet": {
+      "title": "IMEI 设置",
+      "summary": "（1）端口IMEI,可修改端口IMEI，见图4.4.3-1",
+      "doc": "pages/terminal-imei.md",
+      "related": []
+    },
+    "admin/terminal/ussd": {
+      "title": "USSD 指令",
+      "summary": "（1）USSD",
+      "doc": "pages/terminal-ussd.md",
+      "related": [],
+      "items": [
+        {
+          "selector": "#select-all-ports",
+          "text": "端口选择：勾选要发送 USSD 指令的目标端口，All 为全选。"
+        },
+        {
+          "selector": "#send-ussd-USSD",
+          "text": "USSD 指令输入框：输入运营商提供的指令，多条指令用 | 分隔。"
+        },
+        {
+          "selector": "#ussd-btn-send",
+          "text": "发送按钮：向勾选端口下发 USSD 指令。"
+        },
+        {
+          "selector": "#ussd-table",
+          "text": "结果列表：展示各端口的发送时间、状态、指令内容与返回结果。"
+        }
+      ],
+      "steps": [
+        {
+          "element": "#select-all-ports",
+          "side": "bottom",
+          "title": "第 1 步：选择目标端口",
+          "description": "勾选要发送 USSD 指令的端口，点击 All 可全选所有端口。"
+        },
+        {
+          "element": "#send-ussd-USSD",
+          "side": "bottom",
+          "title": "第 2 步：输入 USSD 指令",
+          "description": "输入运营商提供的 USSD 指令（如余额查询指令）。多条指令用 | 分隔。"
+        },
+        {
+          "element": "#ussd-btn-send",
+          "side": "left",
+          "title": "第 3 步：点击发送",
+          "description": "点击 Send 下发指令。说明模式下点击仅查看说明，不会真正发送。"
+        },
+        {
+          "element": "#ussd-table",
+          "side": "top",
+          "title": "第 4 步：查看返回结果",
+          "description": "在结果列表中查看各端口的状态与运营商返回内容。"
+        }
+      ]
+    },
+    "admin/terminal/at": {
+      "title": "AT 指令",
+      "summary": "可手动发送AT指令及呼叫（共用同一个输入框），见图4.4.5-1",
+      "doc": "pages/terminal-at.md",
+      "related": []
+    },
+    "admin/sim/simCardStatus": {
+      "title": "SIM 卡状态",
+      "summary": "面板模式，可用面板模式查看卡状态（如余额），见图4.5.1-1。",
+      "doc": "pages/sim-status.md",
+      "related": []
+    },
+    "admin/sim/simCardSet/function_set": {
+      "title": "SIM 卡设置（功能/号码/APN）",
+      "summary": "（1）功能设置",
+      "doc": "pages/sim-set.md",
+      "related": [
+        {
+          "page": "admin/sim/simCardSet/number",
+          "title": "SIM 卡设置（功能/号码/APN）"
+        },
+        {
+          "page": "admin/sim/simCardSet/apn",
+          "title": "SIM 卡设置（功能/号码/APN）"
+        }
+      ]
+    },
+    "admin/sim/simCardSet/number": {
+      "title": "SIM 卡设置（功能/号码/APN）",
+      "summary": "（1）功能设置",
+      "doc": "pages/sim-set.md",
+      "related": [
+        {
+          "page": "admin/sim/simCardSet/function_set",
+          "title": "SIM 卡设置（功能/号码/APN）"
+        },
+        {
+          "page": "admin/sim/simCardSet/apn",
+          "title": "SIM 卡设置（功能/号码/APN）"
+        }
+      ]
+    },
+    "admin/sim/simCardSet/apn": {
+      "title": "SIM 卡设置（功能/号码/APN）",
+      "summary": "（1）功能设置",
+      "doc": "pages/sim-set.md",
+      "related": [
+        {
+          "page": "admin/sim/simCardSet/function_set",
+          "title": "SIM 卡设置（功能/号码/APN）"
+        },
+        {
+          "page": "admin/sim/simCardSet/number",
+          "title": "SIM 卡设置（功能/号码/APN）"
+        }
+      ]
+    },
+    "admin/sim/cardBalanceInquiry": {
+      "title": "卡余额查询",
+      "summary": "（1）计费设置",
+      "doc": "pages/sim-balance.md",
+      "related": []
+    },
+    "admin/cheka/chekaManage/lock": {
+      "title": "切卡配置（锁卡/分时）",
+      "summary": "（1）锁卡条件，可配置锁卡策略，如SIM卡在线时长、短信发送数、短信发送失败数等，见图4.6.1-1",
+      "doc": "pages/cheka-config.md",
+      "related": [
+        {
+          "page": "admin/cheka/chekaManage/sim",
+          "title": "切卡配置（锁卡/分时）"
+        }
+      ]
+    },
+    "admin/cheka/chekaManage/sim": {
+      "title": "切卡配置（锁卡/分时）",
+      "summary": "（1）锁卡条件，可配置锁卡策略，如SIM卡在线时长、短信发送数、短信发送失败数等，见图4.6.1-1",
+      "doc": "pages/cheka-config.md",
+      "related": [
+        {
+          "page": "admin/cheka/chekaManage/lock",
+          "title": "切卡配置（锁卡/分时）"
+        }
+      ]
+    },
+    "admin/cheka/antiSealingStrategy/simulate_internet_access": {
+      "title": "防封策略（模拟上网/短信互发）",
+      "summary": "（1）流量设置",
+      "doc": "pages/cheka-anti.md",
+      "related": [
+        {
+          "page": "admin/cheka/antiSealingStrategy/sms_exchange",
+          "title": "防封策略（模拟上网/短信互发）"
+        }
+      ]
+    },
+    "admin/cheka/antiSealingStrategy/sms_exchange": {
+      "title": "防封策略（模拟上网/短信互发）",
+      "summary": "（1）流量设置",
+      "doc": "pages/cheka-anti.md",
+      "related": [
+        {
+          "page": "admin/cheka/antiSealingStrategy/simulate_internet_access",
+          "title": "防封策略（模拟上网/短信互发）"
+        },
+        {
+          "page": "admin/report/exSmsStatistics",
+          "title": "互发短信统计"
+        }
+      ]
+    },
+    "admin/cheka/smsControl": {
+      "title": "短信控制",
+      "summary": "● 短信&彩信控制设置",
+      "doc": "pages/cheka-sms-control.md",
+      "related": []
+    },
+    "admin/sms/smsSet/general_settings": {
+      "title": "短信设置（常规/HTTP/SMPP）",
+      "summary": "（1）常规设置",
+      "doc": "pages/sms-set.md",
+      "related": [
+        {
+          "page": "admin/sms/smsSet/smpp",
+          "title": "短信设置（常规/HTTP/SMPP）"
+        }
+      ]
+    },
+    "admin/sms/smsSet/smpp": {
+      "title": "短信设置（常规/HTTP/SMPP）",
+      "summary": "（1）常规设置",
+      "doc": "pages/sms-set.md",
+      "related": [
+        {
+          "page": "admin/sms/smsSet/general_settings",
+          "title": "短信设置（常规/HTTP/SMPP）"
+        }
+      ],
+      "attachments": [
+        {
+          "label": "SMPP 协议文档（PDF）",
+          "file": "docs/xp-smpp.pdf"
+        }
+      ]
+    },
+    "admin/sms/sendSms/sending_data": {
+      "title": "发送短信与端口测试",
+      "summary": "（1）发送数据",
+      "doc": "pages/sms-send.md",
+      "related": [
+        {
+          "page": "admin/sms/sendSms/port_test",
+          "title": "发送短信与端口测试"
+        },
+        {
+          "page": "admin/report/smsStatistics",
+          "title": "短信统计"
+        }
+      ],
+      "items": [
+        {
+          "selector": "#select-all",
+          "text": "端口选择：勾选用于发送短信的端口，All 为全选。"
+        },
+        {
+          "selector": "#sms\\.send\\.data\\.contacts",
+          "text": "收件人：填写接收号码，多个号码用英文分号 ; 分隔。"
+        },
+        {
+          "selector": "#sms\\.send\\.data\\.SMS",
+          "text": "短信内容：编辑要发送的短信正文。"
+        },
+        {
+          "selector": "#cbi-button-send",
+          "text": "发送按钮：通过勾选端口向收件人发送短信。"
+        }
+      ],
+      "steps": [
+        {
+          "element": "#select-all",
+          "side": "bottom",
+          "title": "第 1 步：选择发送端口",
+          "description": "勾选用于发送短信的端口（SIM 卡），点击 All 可全选。"
+        },
+        {
+          "element": "#sms\\.send\\.data\\.contacts",
+          "side": "bottom",
+          "title": "第 2 步：填写收件人",
+          "description": "输入接收方手机号，多个号码用英文分号 ; 分隔。"
+        },
+        {
+          "element": "#sms\\.send\\.data\\.SMS",
+          "side": "top",
+          "title": "第 3 步：编辑短信内容",
+          "description": "输入短信正文。发送结果（成功/失败）会显示在下方只读框中。"
+        },
+        {
+          "element": "#cbi-button-send",
+          "side": "left",
+          "title": "第 4 步：点击发送",
+          "description": "点击 Send 发送。说明模式下不会真正发送。发送后可到「数据统计 > 短信统计」复核结果。"
+        }
+      ]
+    },
+    "admin/sms/sendSms/port_test": {
+      "title": "发送短信与端口测试",
+      "summary": "（1）发送数据",
+      "doc": "pages/sms-send.md",
+      "related": [
+        {
+          "page": "admin/sms/sendSms/sending_data",
+          "title": "发送短信与端口测试"
+        },
+        {
+          "page": "admin/sms/sendSms/sending_data",
+          "title": "发送短信"
+        }
+      ]
+    },
+    "admin/sms/receiveSms/receive_status": {
+      "title": "接收短信（状态/收件箱）",
+      "summary": "（1）接收状态",
+      "doc": "pages/sms-recv.md",
+      "related": [
+        {
+          "page": "admin/sms/receiveSms/inbox",
+          "title": "接收短信（状态/收件箱）"
+        }
+      ]
+    },
+    "admin/sms/receiveSms/inbox": {
+      "title": "接收短信（状态/收件箱）",
+      "summary": "（1）接收状态",
+      "doc": "pages/sms-recv.md",
+      "related": [
+        {
+          "page": "admin/sms/receiveSms/receive_status",
+          "title": "接收短信（状态/收件箱）"
+        }
+      ]
+    },
+    "admin/sms/imfs": {
+      "title": "IMFS 短信服务器",
+      "summary": "可配置连接IMFS服务器，接收服务器下发的短信或上报短信到服务器等，见图4.7.5-1",
+      "doc": "pages/sms-imfs.md",
+      "related": []
+    },
+    "admin/sms/mmsDispatcher/send_mms": {
+      "title": "彩信收发",
+      "summary": "（1）发送彩信",
+      "doc": "pages/sms-mms.md",
+      "related": [
+        {
+          "page": "admin/sms/mmsDispatcher/mms_settings",
+          "title": "彩信收发"
+        }
+      ]
+    },
+    "admin/sms/mmsDispatcher/mms_settings": {
+      "title": "彩信收发",
+      "summary": "（1）发送彩信",
+      "doc": "pages/sms-mms.md",
+      "related": [
+        {
+          "page": "admin/sms/mmsDispatcher/send_mms",
+          "title": "彩信收发"
+        }
+      ]
+    },
+    "admin/sms/smsFilter/general_settings": {
+      "title": "短信过滤（规则/垃圾箱）",
+      "summary": "（1）常规设置",
+      "doc": "pages/sms-filter.md",
+      "related": [
+        {
+          "page": "admin/sms/smsFilter/receive_status",
+          "title": "短信过滤（规则/垃圾箱）"
+        },
+        {
+          "page": "admin/sms/smsFilter/dustbin",
+          "title": "短信过滤（规则/垃圾箱）"
+        }
+      ]
+    },
+    "admin/sms/smsFilter/receive_status": {
+      "title": "短信过滤（规则/垃圾箱）",
+      "summary": "（1）常规设置",
+      "doc": "pages/sms-filter.md",
+      "related": [
+        {
+          "page": "admin/sms/smsFilter/general_settings",
+          "title": "短信过滤（规则/垃圾箱）"
+        },
+        {
+          "page": "admin/sms/smsFilter/dustbin",
+          "title": "短信过滤（规则/垃圾箱）"
+        }
+      ]
+    },
+    "admin/sms/smsFilter/dustbin": {
+      "title": "短信过滤（规则/垃圾箱）",
+      "summary": "（1）常规设置",
+      "doc": "pages/sms-filter.md",
+      "related": [
+        {
+          "page": "admin/sms/smsFilter/general_settings",
+          "title": "短信过滤（规则/垃圾箱）"
+        },
+        {
+          "page": "admin/sms/smsFilter/receive_status",
+          "title": "短信过滤（规则/垃圾箱）"
+        }
+      ]
+    },
+    "admin/report/smsStatistics": {
+      "title": "短信统计",
+      "summary": "可查看所有卡的短信（彩信）统计，如发送数、接收数、过滤数、发送成功数、发送失败数等，见图4.8.1-1",
+      "doc": "pages/report-sms.md",
+      "related": []
+    },
+    "admin/report/exSmsStatistics": {
+      "title": "互发短信统计",
+      "summary": "可查看所有卡的互发统计，如发送数、接收数、发送成功数、发送失败数等，见图4.8.1-2",
+      "doc": "pages/report-ex.md",
+      "related": []
+    },
+    "admin/sim/autoTopUp": {
+      "title": "自动充值",
+      "summary": "配置 SIM 卡余额不足时的自动充值策略。说明书暂无本页内容，可点击底部“编辑本页”补充。",
+      "doc": null,
+      "related": [
+        {
+          "page": "admin/sim/cardBalanceInquiry",
+          "title": "卡余额查询"
+        }
+      ]
+    }
+  },
+  "home": {
+    "title": "XP 设备总览与首次使用",
+    "doc": "pages/home.md"
+  }
+}
