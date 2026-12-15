@@ -1,5 +1,680 @@
 {
-  "pages": {},
-  "home": null,
-  "_note": "English content pending; structure mirrors guide.zh.json"
+  "pages": {
+    "admin/gateway/statusInfo": {
+      "title": "Status Information",
+      "summary": "Check the current status of the device, including basic status, WAN port status, and license information, as shown in Figure 4.3.1-1",
+      "doc": "pages-en/gateway-status.md",
+      "manualPage": 9,
+      "related": []
+    },
+    "admin/gateway/administrators/user": {
+      "title": "Administrator",
+      "summary": "1. User list, with the ability to add, edit, and delete users",
+      "doc": "pages-en/gateway-admin.md",
+      "manualPage": 10,
+      "related": [
+        {
+          "page": "admin/gateway/administrators/role",
+          "title": "Administrator"
+        }
+      ]
+    },
+    "admin/gateway/administrators/role": {
+      "title": "Administrator",
+      "summary": "1. User list, with the ability to add, edit, and delete users",
+      "doc": "pages-en/gateway-admin.md",
+      "manualPage": 10,
+      "related": [
+        {
+          "page": "admin/gateway/administrators/user",
+          "title": "Administrator"
+        }
+      ]
+    },
+    "admin/gateway/gatewaySet/networkSet": {
+      "title": "Gateway Configuration",
+      "summary": "(1) Network Settings",
+      "doc": "pages-en/gateway-network.md",
+      "manualPage": 10,
+      "related": [
+        {
+          "page": "admin/gateway/gatewaySet/advanced_setting",
+          "title": "Gateway Configuration"
+        }
+      ]
+    },
+    "admin/gateway/gatewaySet/advanced_setting": {
+      "title": "Gateway Configuration",
+      "summary": "(1) Network Settings",
+      "doc": "pages-en/gateway-network.md",
+      "manualPage": 10,
+      "related": [
+        {
+          "page": "admin/gateway/gatewaySet/networkSet",
+          "title": "Gateway Configuration"
+        }
+      ]
+    },
+    "admin/gateway/systemVersion/systemUpgrade": {
+      "title": "System Version",
+      "summary": "（1）System Upgrade",
+      "doc": "pages-en/gateway-version.md",
+      "manualPage": 13,
+      "related": [
+        {
+          "page": "admin/gateway/systemVersion/backups_reduction",
+          "title": "System Version"
+        },
+        {
+          "page": "admin/gateway/systemVersion/licenseUpdate",
+          "title": "System Version"
+        }
+      ]
+    },
+    "admin/gateway/systemVersion/backups_reduction": {
+      "title": "System Version",
+      "summary": "（1）System Upgrade",
+      "doc": "pages-en/gateway-version.md",
+      "manualPage": 13,
+      "related": [
+        {
+          "page": "admin/gateway/systemVersion/systemUpgrade",
+          "title": "System Version"
+        },
+        {
+          "page": "admin/gateway/systemVersion/licenseUpdate",
+          "title": "System Version"
+        }
+      ]
+    },
+    "admin/gateway/systemVersion/licenseUpdate": {
+      "title": "System Version",
+      "summary": "（1）System Upgrade",
+      "doc": "pages-en/gateway-version.md",
+      "manualPage": 13,
+      "related": [
+        {
+          "page": "admin/gateway/systemVersion/systemUpgrade",
+          "title": "System Version"
+        },
+        {
+          "page": "admin/gateway/systemVersion/backups_reduction",
+          "title": "System Version"
+        }
+      ]
+    },
+    "admin/gateway/systemTools/ping": {
+      "title": "System Tools",
+      "summary": "Can be manually pinged or configured for automatic pinging, see Figure 4.3.5-1",
+      "doc": "pages-en/gateway-tools.md",
+      "manualPage": 14,
+      "related": [
+        {
+          "page": "admin/gateway/systemTools/network_packet_capture",
+          "title": "System Tools"
+        },
+        {
+          "page": "admin/gateway/systemTools/selfInspection",
+          "title": "System Tools"
+        }
+      ]
+    },
+    "admin/gateway/systemTools/network_packet_capture": {
+      "title": "System Tools",
+      "summary": "Can be manually pinged or configured for automatic pinging, see Figure 4.3.5-1",
+      "doc": "pages-en/gateway-tools.md",
+      "manualPage": 14,
+      "related": [
+        {
+          "page": "admin/gateway/systemTools/ping",
+          "title": "System Tools"
+        },
+        {
+          "page": "admin/gateway/systemTools/selfInspection",
+          "title": "System Tools"
+        }
+      ]
+    },
+    "admin/gateway/systemTools/selfInspection": {
+      "title": "System Tools",
+      "summary": "Can be manually pinged or configured for automatic pinging, see Figure 4.3.5-1",
+      "doc": "pages-en/gateway-tools.md",
+      "manualPage": 14,
+      "related": [
+        {
+          "page": "admin/gateway/systemTools/ping",
+          "title": "System Tools"
+        },
+        {
+          "page": "admin/gateway/systemTools/network_packet_capture",
+          "title": "System Tools"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/warn_log": {
+      "title": "System Log",
+      "summary": "You can view alarm information and process the alarm information, see Figure 4.3.6-1",
+      "doc": "pages-en/gateway-logs.md",
+      "manualPage": 16,
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/log_file",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_set",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/cpu",
+          "title": "System Log"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/log_file": {
+      "title": "System Log",
+      "summary": "You can view alarm information and process the alarm information, see Figure 4.3.6-1",
+      "doc": "pages-en/gateway-logs.md",
+      "manualPage": 16,
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/warn_log",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_set",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/cpu",
+          "title": "System Log"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/log_set": {
+      "title": "System Log",
+      "summary": "You can view alarm information and process the alarm information, see Figure 4.3.6-1",
+      "doc": "pages-en/gateway-logs.md",
+      "manualPage": 16,
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/warn_log",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_file",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/cpu",
+          "title": "System Log"
+        }
+      ]
+    },
+    "admin/gateway/systemLog/cpu": {
+      "title": "System Log",
+      "summary": "You can view alarm information and process the alarm information, see Figure 4.3.6-1",
+      "doc": "pages-en/gateway-logs.md",
+      "manualPage": 16,
+      "related": [
+        {
+          "page": "admin/gateway/systemLog/warn_log",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_file",
+          "title": "System Log"
+        },
+        {
+          "page": "admin/gateway/systemLog/log_set",
+          "title": "System Log"
+        }
+      ]
+    },
+    "admin/gateway/restart": {
+      "title": "System Reboot",
+      "summary": "Restart. The device can be configured to automatically restart, such as setting a restart schedule or manually restarting the device. See Figure 4.3.7-1",
+      "doc": "pages-en/gateway-restart.md",
+      "manualPage": 17,
+      "related": []
+    },
+    "admin/terminal/portStatus": {
+      "title": "Port Status",
+      "summary": "All port statuses can be viewed, see Figure 4.4.1-1",
+      "doc": "pages-en/terminal-port-status.md",
+      "manualPage": 18,
+      "related": []
+    },
+    "admin/terminal/portSet/function_set": {
+      "title": "Port Configuration",
+      "summary": "(1) Function Settings",
+      "doc": "pages-en/terminal-port-set.md",
+      "manualPage": 18,
+      "related": []
+    },
+    "admin/terminal/imeiSet": {
+      "title": "IMEI Configuration",
+      "summary": "(1) Port IMEI, Port IMEI can be modified, see Figure 4.4.3-1",
+      "doc": "pages-en/terminal-imei.md",
+      "manualPage": 19,
+      "related": []
+    },
+    "admin/terminal/ussd": {
+      "title": "USSD command",
+      "summary": "Manually send USSD commands by selecting the target terminals, entering the USSD command in the pop-up window, and clicking 'OK' to send. See Figure 4.4.4-1",
+      "doc": "pages-en/terminal-ussd.md",
+      "manualPage": 20,
+      "related": [],
+      "items": [
+        {
+          "selector": "#select-all-ports",
+          "text": "Port selection: check the target ports for the USSD command; All selects every port."
+        },
+        {
+          "selector": "#send-ussd-USSD",
+          "text": "USSD command input: enter the carrier-provided command; separate multiple commands with |."
+        },
+        {
+          "selector": "#ussd-btn-send",
+          "text": "Send button: send the USSD command to the checked ports."
+        },
+        {
+          "selector": "#ussd-table",
+          "text": "Result list: time, status, command and carrier response for each port."
+        }
+      ],
+      "steps": [
+        {
+          "element": "#select-all-ports",
+          "side": "bottom",
+          "title": "Step 1: Select target ports",
+          "description": "Check the ports to send the USSD command to. Click All to select all ports."
+        },
+        {
+          "element": "#send-ussd-USSD",
+          "side": "bottom",
+          "title": "Step 2: Enter the USSD command",
+          "description": "Enter the carrier-provided USSD command (e.g. balance query). Separate multiple commands with |."
+        },
+        {
+          "element": "#ussd-btn-send",
+          "side": "left",
+          "title": "Step 3: Click Send",
+          "description": "Click Send to send the command. In guide mode, clicks only show explanations and never execute."
+        },
+        {
+          "element": "#ussd-table",
+          "side": "top",
+          "title": "Step 4: View the results",
+          "description": "Check each port's status and the carrier's response in the result list."
+        }
+      ]
+    },
+    "admin/terminal/at": {
+      "title": "AT Command",
+      "summary": "Can be manually sent AT commands and calls (using the same input box), see Figure 4.4.5-1",
+      "doc": "pages-en/terminal-at.md",
+      "manualPage": 21,
+      "related": []
+    },
+    "admin/sim/simCardStatus": {
+      "title": "SIM Card Status",
+      "summary": "Panel mode, use panel mode to view card status (such as balance), see Figure 4.5.1-1.",
+      "doc": "pages-en/sim-status.md",
+      "manualPage": 21,
+      "related": []
+    },
+    "admin/sim/simCardSet/function_set": {
+      "title": "SIM Card Settings",
+      "summary": "(1) Function Settings",
+      "doc": "pages-en/sim-set.md",
+      "manualPage": 23,
+      "related": [
+        {
+          "page": "admin/sim/simCardSet/number",
+          "title": "SIM Card Settings"
+        },
+        {
+          "page": "admin/sim/simCardSet/apn",
+          "title": "SIM Card Settings"
+        }
+      ]
+    },
+    "admin/sim/simCardSet/number": {
+      "title": "SIM Card Settings",
+      "summary": "(1) Function Settings",
+      "doc": "pages-en/sim-set.md",
+      "manualPage": 23,
+      "related": [
+        {
+          "page": "admin/sim/simCardSet/function_set",
+          "title": "SIM Card Settings"
+        },
+        {
+          "page": "admin/sim/simCardSet/apn",
+          "title": "SIM Card Settings"
+        }
+      ]
+    },
+    "admin/sim/simCardSet/apn": {
+      "title": "SIM Card Settings",
+      "summary": "(1) Function Settings",
+      "doc": "pages-en/sim-set.md",
+      "manualPage": 23,
+      "related": [
+        {
+          "page": "admin/sim/simCardSet/function_set",
+          "title": "SIM Card Settings"
+        },
+        {
+          "page": "admin/sim/simCardSet/number",
+          "title": "SIM Card Settings"
+        }
+      ]
+    },
+    "admin/sim/cardBalanceInquiry": {
+      "title": "Check remaining balance",
+      "summary": "(1) Billing Setup",
+      "doc": "pages-en/sim-balance.md",
+      "manualPage": 25,
+      "related": []
+    },
+    "admin/cheka/chekaManage/lock": {
+      "title": "Card Switching Configuration",
+      "summary": "(1) Card lock conditions, configurable card lock policies, such as SIM card online duration, number of SMS sent, and number of SMS sending failures, as shown in",
+      "doc": "pages-en/cheka-config.md",
+      "manualPage": 27,
+      "related": [
+        {
+          "page": "admin/cheka/chekaManage/sim",
+          "title": "Card Switching Configuration"
+        }
+      ]
+    },
+    "admin/cheka/chekaManage/sim": {
+      "title": "Card Switching Configuration",
+      "summary": "(1) Card lock conditions, configurable card lock policies, such as SIM card online duration, number of SMS sent, and number of SMS sending failures, as shown in",
+      "doc": "pages-en/cheka-config.md",
+      "manualPage": 27,
+      "related": [
+        {
+          "page": "admin/cheka/chekaManage/lock",
+          "title": "Card Switching Configuration"
+        }
+      ]
+    },
+    "admin/cheka/antiSealingStrategy/simulate_internet_access": {
+      "title": "Anti-ban strategies",
+      "summary": "(1) Data Usage Settings",
+      "doc": "pages-en/cheka-anti.md",
+      "manualPage": 28,
+      "related": [
+        {
+          "page": "admin/cheka/antiSealingStrategy/sms_exchange",
+          "title": "Anti-ban strategies"
+        }
+      ]
+    },
+    "admin/cheka/antiSealingStrategy/sms_exchange": {
+      "title": "Anti-ban strategies",
+      "summary": "(1) Data Usage Settings",
+      "doc": "pages-en/cheka-anti.md",
+      "manualPage": 28,
+      "related": [
+        {
+          "page": "admin/cheka/antiSealingStrategy/simulate_internet_access",
+          "title": "Anti-ban strategies"
+        },
+        {
+          "page": "admin/report/exSmsStatistics",
+          "title": "Exchange SMS Statistics"
+        }
+      ]
+    },
+    "admin/cheka/smsControl": {
+      "title": "Control SMS & MMS",
+      "summary": "● SMS & MMS Control Settings",
+      "doc": "pages-en/cheka-sms-control.md",
+      "manualPage": 29,
+      "related": []
+    },
+    "admin/sms/smsSet/general_settings": {
+      "title": "SMS Settings",
+      "summary": "(1) General Settings",
+      "doc": "pages-en/sms-set.md",
+      "manualPage": 30,
+      "related": [
+        {
+          "page": "admin/sms/smsSet/smpp",
+          "title": "SMS Settings"
+        }
+      ]
+    },
+    "admin/sms/smsSet/smpp": {
+      "title": "SMS Settings",
+      "summary": "(1) General Settings",
+      "doc": "pages-en/sms-set.md",
+      "manualPage": 30,
+      "related": [
+        {
+          "page": "admin/sms/smsSet/general_settings",
+          "title": "SMS Settings"
+        }
+      ],
+      "attachments": [
+        {
+          "label": "SMPP Protocol Document (PDF)",
+          "file": "docs/xp-smpp.en.pdf"
+        }
+      ]
+    },
+    "admin/sms/sendSms/sending_data": {
+      "title": "Send MMS",
+      "summary": "● Send SMS, with the ability to configure automatic sending of specific SMS to designated contacts, as shown in Figure 4.7.2-1",
+      "doc": "pages-en/sms-send.md",
+      "manualPage": 31,
+      "related": [
+        {
+          "page": "admin/sms/sendSms/port_test",
+          "title": "Send MMS"
+        },
+        {
+          "page": "admin/report/smsStatistics",
+          "title": "SMS Statistics"
+        }
+      ],
+      "items": [
+        {
+          "selector": "#select-all",
+          "text": "Port selection: check the ports (SIM cards) used to send SMS; All selects every port."
+        },
+        {
+          "selector": "#sms\\.send\\.data\\.contacts",
+          "text": "Recipients: phone numbers, separated by semicolons (;)."
+        },
+        {
+          "selector": "#sms\\.send\\.data\\.SMS",
+          "text": "SMS content: edit the message body."
+        },
+        {
+          "selector": "#cbi-button-send",
+          "text": "Send button: send the message to recipients via the checked ports."
+        }
+      ],
+      "steps": [
+        {
+          "element": "#select-all",
+          "side": "bottom",
+          "title": "Step 1: Select sending ports",
+          "description": "Check the ports (SIM cards) used for sending. Click All to select all."
+        },
+        {
+          "element": "#sms\\.send\\.data\\.contacts",
+          "side": "bottom",
+          "title": "Step 2: Enter recipients",
+          "description": "Enter phone numbers, separated by semicolons (;)."
+        },
+        {
+          "element": "#sms\\.send\\.data\\.SMS",
+          "side": "top",
+          "title": "Step 3: Edit SMS content",
+          "description": "Enter the message body. Success/failure counts appear in the read-only fields below."
+        },
+        {
+          "element": "#cbi-button-send",
+          "side": "left",
+          "title": "Step 4: Click Send",
+          "description": "Click Send. Nothing is actually sent in guide mode. Review results in Report > SMS Statistics afterwards."
+        }
+      ]
+    },
+    "admin/sms/sendSms/port_test": {
+      "title": "Send MMS",
+      "summary": "● Send SMS, with the ability to configure automatic sending of specific SMS to designated contacts, as shown in Figure 4.7.2-1",
+      "doc": "pages-en/sms-send.md",
+      "manualPage": 31,
+      "related": [
+        {
+          "page": "admin/sms/sendSms/sending_data",
+          "title": "Send MMS"
+        },
+        {
+          "page": "admin/sms/sendSms/sending_data",
+          "title": "Send SMS"
+        }
+      ]
+    },
+    "admin/sms/receiveSms/receive_status": {
+      "title": "Receive SMS",
+      "summary": "（1）Receiving Status",
+      "doc": "pages-en/sms-recv.md",
+      "manualPage": 33,
+      "related": [
+        {
+          "page": "admin/sms/receiveSms/inbox",
+          "title": "Receive SMS"
+        }
+      ]
+    },
+    "admin/sms/receiveSms/inbox": {
+      "title": "Receive SMS",
+      "summary": "（1）Receiving Status",
+      "doc": "pages-en/sms-recv.md",
+      "manualPage": 33,
+      "related": [
+        {
+          "page": "admin/sms/receiveSms/receive_status",
+          "title": "Receive SMS"
+        }
+      ]
+    },
+    "admin/sms/imfs": {
+      "title": "IMFS",
+      "summary": "Configurable connection to the IMFS server, receiving SMS or reporting SMS to the server, as shown in Figure 4.7.5-1.",
+      "doc": "pages-en/sms-imfs.md",
+      "manualPage": 34,
+      "related": []
+    },
+    "admin/sms/mmsDispatcher/send_mms": {
+      "title": "Sending and receiving MMS",
+      "summary": "Can be manually sent as MMS, see Figure 4.7.6-1",
+      "doc": "pages-en/sms-mms.md",
+      "manualPage": 35,
+      "related": [
+        {
+          "page": "admin/sms/mmsDispatcher/mms_settings",
+          "title": "Sending and receiving MMS"
+        }
+      ]
+    },
+    "admin/sms/mmsDispatcher/mms_settings": {
+      "title": "Sending and receiving MMS",
+      "summary": "Can be manually sent as MMS, see Figure 4.7.6-1",
+      "doc": "pages-en/sms-mms.md",
+      "manualPage": 35,
+      "related": [
+        {
+          "page": "admin/sms/mmsDispatcher/send_mms",
+          "title": "Sending and receiving MMS"
+        }
+      ]
+    },
+    "admin/sms/smsFilter/general_settings": {
+      "title": "SMS Filtering",
+      "summary": "(1) General Settings",
+      "doc": "pages-en/sms-filter.md",
+      "manualPage": 36,
+      "related": [
+        {
+          "page": "admin/sms/smsFilter/receive_status",
+          "title": "SMS Filtering"
+        },
+        {
+          "page": "admin/sms/smsFilter/dustbin",
+          "title": "SMS Filtering"
+        }
+      ]
+    },
+    "admin/sms/smsFilter/receive_status": {
+      "title": "SMS Filtering",
+      "summary": "(1) General Settings",
+      "doc": "pages-en/sms-filter.md",
+      "manualPage": 36,
+      "related": [
+        {
+          "page": "admin/sms/smsFilter/general_settings",
+          "title": "SMS Filtering"
+        },
+        {
+          "page": "admin/sms/smsFilter/dustbin",
+          "title": "SMS Filtering"
+        }
+      ]
+    },
+    "admin/sms/smsFilter/dustbin": {
+      "title": "SMS Filtering",
+      "summary": "(1) General Settings",
+      "doc": "pages-en/sms-filter.md",
+      "manualPage": 36,
+      "related": [
+        {
+          "page": "admin/sms/smsFilter/general_settings",
+          "title": "SMS Filtering"
+        },
+        {
+          "page": "admin/sms/smsFilter/receive_status",
+          "title": "SMS Filtering"
+        }
+      ]
+    },
+    "admin/report/smsStatistics": {
+      "title": "SMS Statistics",
+      "summary": "You can view the SMS (MMS) statistics for all cards, such as the number of sent messages, the number of received messages, the number of filtered messages, the ",
+      "doc": "pages-en/report-sms.md",
+      "manualPage": 37,
+      "related": []
+    },
+    "admin/report/exSmsStatistics": {
+      "title": "Statistical Exchange",
+      "summary": "You can view the statistics for all cards, such as the number of transmissions, the number of receptions, the number of successful transmissions, and the number",
+      "doc": "pages-en/report-ex.md",
+      "manualPage": 37,
+      "related": []
+    },
+    "admin/sim/autoTopUp": {
+      "title": "Auto Recharge",
+      "summary": "Configure automatic recharge when SIM balance is low. Not covered in the manual; click 'Edit' below to add notes.",
+      "doc": null,
+      "related": [
+        {
+          "page": "admin/sim/cardBalanceInquiry",
+          "title": "Balance Inquiry"
+        }
+      ]
+    }
+  },
+  "home": {
+    "title": "XP Device Overview & First-time Setup",
+    "doc": "pages-en/home.md"
+  }
 }

@@ -8,7 +8,13 @@
 
   var CUSTOM_KEY = 'xp-guide-custom-v1';
   var PREF_KEY = 'xp-guide-pref-v1';
-  var builtIn = null;
+  var builtIn = {}; // { zh: {...}, en: {...} }
+
+  // 跟随设备界面语言：body class 含 lang_en 时用英文说明库
+  function currentLang() {
+    return document.body.classList.contains('lang_en') ? 'en' : 'zh';
+  }
+  LG.currentLang = currentLang;
 
   function storageGet(key) {
     return new Promise(function (resolve) {
@@ -26,10 +32,11 @@
 
   LG.store = {
     loadBuiltIn: function () {
-      if (builtIn) return Promise.resolve(builtIn);
-      return fetch(chrome.runtime.getURL('data/guide.zh.json'))
+      var lang = currentLang();
+      if (builtIn[lang]) return Promise.resolve(builtIn[lang]);
+      return fetch(chrome.runtime.getURL('data/guide.' + lang + '.json'))
         .then(function (r) { return r.json(); })
-        .then(function (j) { builtIn = j; return j; });
+        .then(function (j) { builtIn[lang] = j; return j; });
     },
 
     // 用户自定义按 host 隔离：{ "<host>": { "<page>": {doc, summary, items} } }

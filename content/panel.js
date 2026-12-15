@@ -137,6 +137,20 @@
     input.onblur = function () { setTimeout(function () { box.style.display = 'none'; }, 200); };
   }
 
+  // 正文图片：相对路径转为扩展资源 URL，点击新标签放大
+  function fixDocImages() {
+    root.querySelectorAll('.lg-doc img').forEach(function (img) {
+      var src = img.getAttribute('src') || '';
+      var rel = src.replace(/^(\.\.\/)+/, '');
+      if (!rel || /^(https?:|chrome-extension:)/.test(rel)) return;
+      img.src = chrome.runtime.getURL(rel);
+      img.loading = 'lazy';
+      img.style.cursor = 'zoom-in';
+      img.title = '点击放大 / Click to enlarge';
+      img.addEventListener('click', function () { openResource(rel); });
+    });
+  }
+
   /* 渲染某页面的完整说明 */
   function renderPage(page) {
     LG.store.getPage(page).then(function (info) {
@@ -198,12 +212,14 @@
           + '</span></div>';
         ensureRoot().innerHTML = html;
         bindCommon();
+        fixDocImages();
 
         var tourBtn = root.querySelector('#lg-tour');
         if (tourBtn) tourBtn.onclick = function () { LG.tour.start(info.steps); };
         var manualBtn = root.querySelector('#lg-manual');
         if (manualBtn) manualBtn.onclick = function () {
-          openResource('docs/xp-manual.pdf#page=' + info.manualPage);
+          var pdf = LG.currentLang() === 'en' ? 'docs/xp-manual.en.pdf' : 'docs/xp-manual.pdf';
+          openResource(pdf + '#page=' + info.manualPage);
         };
         root.querySelectorAll('.lg-attach').forEach(function (btn) {
           btn.onclick = function () { openResource(btn.getAttribute('data-file')); };
@@ -259,6 +275,7 @@
             + '<div class="lg-body"><div class="lg-doc">' + window.marked.parse(md) + '</div></div>';
           ensureRoot().innerHTML = html;
           bindCommon();
+          fixDocImages();
         });
     });
   }
