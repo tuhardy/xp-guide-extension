@@ -24,14 +24,6 @@
 <div id="content">说明书加载中…</div>
 <a class="top-link" href="#content">↑ 回到顶部</a>
 <script src="../vendor/marked.min.js"></script>
-<script>
-  fetch('manual.full.md').then(function(r){return r.text();}).then(function(md){
-    document.getElementById('content').innerHTML = marked.parse(md);
-    if (location.hash) {
-      var t = document.querySelector(location.hash);
-      if (t) setTimeout(function(){ t.scrollIntoView(); }, 50);
-    }
-  });
-</script>
+<script src="manual.js"></script>
 </body>
 </html>
