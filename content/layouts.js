@@ -95,6 +95,10 @@
       });
     },
     mount: function () {
+      // 防御：任何情况下 .main 中只允许存在一个 dock，多余实例一律清除
+      document.querySelectorAll('#lg-dock').forEach(function (d) {
+        if (d !== dock) d.remove();
+      });
       ensureDock();
       if (!adapters[current].mount()) return false;
       return true;

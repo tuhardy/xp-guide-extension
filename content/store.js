@@ -66,18 +66,25 @@
       });
     },
 
-    // 合并内置与用户补充：doc/summary 用户优先，items 追加（用户项排后，命中优先）
+    // 合并内置与用户补充：doc/summary 用户优先，items 追加并标记来源
     getPage: function (page) {
       var self = this;
       return this.loadBuiltIn().then(function (bi) {
         var base = (bi.pages || {})[page] || {};
         return self.getCustom(page).then(function (custom) {
+          var builtInItems = (base.items || []).map(function (it) {
+            return { selector: it.selector, text: it.text, _src: 'builtin' };
+          });
+          var customItems = (custom.items || []).map(function (it, i) {
+            return { selector: it.selector, text: it.text, _src: 'custom', _customIdx: i };
+          });
           return {
             title: custom.title || base.title || page,
             summary: custom.summary !== undefined ? custom.summary : (base.summary || ''),
             doc: custom.doc !== undefined ? custom.doc : null, // 用户编辑的正文原文
             docPath: base.doc || null,                          // 内置正文文件路径
-            items: (base.items || []).concat(custom.items || []),
+            manualAnchor: base.manualAnchor || null,
+            items: builtInItems.concat(customItems),
             steps: base.steps || [],
             related: base.related || [],
             attachments: base.attachments || []

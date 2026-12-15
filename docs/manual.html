@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>XP 使用说明书</title>
+<style>
+  body { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px;
+         font: 15px/1.9 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         color: #32325d; background: #fff; }
+  h1 { font-size: 24px; border-bottom: 2px solid #5e72e4; padding-bottom: 8px; margin-top: 40px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 17px; margin-top: 28px; color: #5e72e4; }
+  h4, h5, h6 { font-size: 15px; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #e9ecef; padding: 6px 10px; }
+  th { background: #f6f9fc; }
+  blockquote { background: #fff8f5; border: 1px solid #f6d9cf; border-radius: 6px;
+               padding: 8px 14px; color: #ad4e3a; }
+  a[id] { display: block; position: relative; top: -12px; }
+  .top-link { position: fixed; right: 24px; bottom: 24px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="content">说明书加载中…</div>
+<a class="top-link" href="#content">↑ 回到顶部</a>
+<script src="../vendor/marked.min.js"></script>
+<script>
+  fetch('manual.full.md').then(function(r){return r.text();}).then(function(md){
+    document.getElementById('content').innerHTML = marked.parse(md);
+    if (location.hash) {
+      var t = document.querySelector(location.hash);
+      if (t) setTimeout(function(){ t.scrollIntoView(); }, 50);
+    }
+  });
+</script>
+</body>
+</html>

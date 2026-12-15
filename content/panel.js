@@ -20,6 +20,34 @@
     return e;
   }
 
+  /* 统一图标系统：单一线性 SVG（feather 风格，stroke 1.8），不用 emoji 充当图标 */
+  var ICON_PATHS = {
+    book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+    search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>',
+    x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    swap: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    locate: '<circle cx="12" cy="12" r="9"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    clip: '<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+    external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
+  };
+  var icon = LG.icon = function (name) {
+    return '<svg class="lg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+      + ' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + (ICON_PATHS[name] || '') + '</svg>';
+  };
+
+  // 网页顶层导航 chrome-extension:// 会被浏览器阻止，统一走后台打开
+  function openResource(path) {
+    try { chrome.runtime.sendMessage({ type: 'open-resource', path: path }); }
+    catch (e) { LG.toast('打开失败，请重载扩展后再试'); }
+  }
+
   /* ---------- Toast 与常驻提示条 ---------- */
   LG.toast = function (text, ms) {
     var old = document.querySelector('.lg-toast');
@@ -34,7 +62,7 @@
     show: function () {
       if (document.querySelector('.lg-topbanner')) return;
       var b = el('div', 'lg-topbanner',
-        '📖 说明模式：本模式仅用于辅助说明设备功能，点击内容区仅查看说明、不会执行操作。' +
+        icon('book') + '<span>说明模式：本模式仅用于辅助说明设备功能，点击内容区仅查看说明、不会执行操作。</span>' +
         '<span class="lg-topbanner-exit">点击 logo 退出</span>');
       var header = document.querySelector('.main-right > header');
       if (header && header.parentNode) header.parentNode.insertBefore(b, header.nextSibling);
@@ -62,12 +90,12 @@
 
   function headerHtml(info) {
     return '<div class="lg-head">'
-      + '<span class="lg-title">📖 ' + esc(info.title) + '</span>'
+      + '<span class="lg-title">' + icon('book') + esc(info.title) + '</span>'
       + '<span class="lg-head-btns">'
-      + '<button class="lg-btn lg-plain" id="lg-layout" title="切换面板停靠位置（右侧/底部）">⇄</button>'
-      + '<button class="lg-btn lg-plain" id="lg-quit" title="退出说明模式">✕</button>'
+      + '<button class="lg-iconbtn" id="lg-layout" title="切换面板停靠位置（右侧/底部）" aria-label="切换停靠位置">' + icon('swap') + '</button>'
+      + '<button class="lg-iconbtn" id="lg-quit" title="退出说明模式" aria-label="退出说明模式">' + icon('x') + '</button>'
       + '</span></div>'
-      + '<div class="lg-searchbox"><input id="lg-search" placeholder="搜索全部页面说明…" autocomplete="off">'
+      + '<div class="lg-searchbox">' + icon('search') + '<input id="lg-search" placeholder="搜索全部页面说明…" autocomplete="off">'
       + '<div class="lg-search-results" id="lg-search-results"></div></div>';
   }
 
@@ -114,25 +142,44 @@
     LG.store.getPage(page).then(function (info) {
       return LG.store.getDoc(info).then(function (md) {
         var html = headerHtml(info);
+        html += '<div class="lg-top-actions">';
         if (info.steps.length) {
-          html += '<button class="lg-btn lg-tour" id="lg-tour">▶ 开始演示（' + info.steps.length + ' 步）</button>';
+          html += '<button class="lg-btn lg-tour" id="lg-tour">' + icon('play') + '开始演示<span class="lg-tour-count">' + info.steps.length + ' 步</span></button>';
         }
+        if (info.manualAnchor) {
+          html += '<button class="lg-btn lg-plain" id="lg-manual" title="在完整说明书中查看本页对应章节">'
+            + icon('file') + '说明书原文' + icon('external') + '</button>';
+        }
+        html += '</div>';
         html += '<div class="lg-body">';
-        if (info.summary) html += '<p class="lg-summary">' + esc(info.summary) + '</p>';
+        // summary 若与正文首段重复则不重复显示
+        var summaryDup = md && info.summary
+          && md.replace(/\s+/g, '').indexOf(info.summary.replace(/\s+/g, '').slice(0, 30)) !== -1;
+        if (info.summary && !summaryDup) html += '<p class="lg-summary">' + esc(info.summary) + '</p>';
         if (md) {
           html += '<div class="lg-doc">' + window.marked.parse(md) + '</div>';
         } else if (!info.summary) {
           html += '<p class="lg-empty">本页暂无说明，点击底部"编辑本页"补充。</p>';
         }
         if (info.items.length) {
-          html += '<div class="lg-sec">页面元素说明（页面中橙色虚线框）</div><ul class="lg-items">';
+          html += '<div class="lg-sec">页面元素说明（页面中橙色虚线框）</div>';
           info.items.forEach(function (it, i) {
-            html += '<li data-idx="' + i + '">' + esc(it.text.slice(0, 50)) + '</li>';
+            html += '<div class="lg-item" data-idx="' + i + '">'
+              + '<div class="lg-item-text">' + esc(it.text) + '</div>'
+              + '<div class="lg-item-meta"><code>' + esc(it.selector) + '</code>'
+              + (it._src === 'custom' ? '<span class="lg-tag">补充</span>' : '<span class="lg-tag lg-tag-builtin">内置</span>')
+              + '</div>'
+              + '<div class="lg-item-btns">'
+              + '<button class="lg-mini" data-act="locate">' + icon('locate') + '定位</button>'
+              + (it._src === 'custom'
+                  ? '<button class="lg-mini" data-act="edit">' + icon('edit') + '编辑</button>'
+                    + '<button class="lg-mini lg-mini-danger" data-act="del">' + icon('trash') + '删除</button>'
+                  : '')
+              + '</div></div>';
           });
-          html += '</ul>';
         }
         (info.attachments || []).forEach(function (a) {
-          html += '<a class="lg-attach" href="' + esc(chrome.runtime.getURL(a.file)) + '" target="_blank" rel="noopener">📎 ' + esc(a.label) + '</a>';
+          html += '<button class="lg-attach" data-file="' + esc(a.file) + '">' + icon('clip') + esc(a.label) + icon('external') + '</button>';
         });
         if (info.related.length) {
           html += '<div class="lg-sec">相关页面</div><div class="lg-related">';
@@ -143,29 +190,55 @@
         }
         html += '</div>'
           + '<div class="lg-foot">'
-          + '<button class="lg-btn lg-plain" id="lg-edit">✎ 编辑本页</button>'
-          + '<button class="lg-btn lg-plain" id="lg-export">导出</button>'
-          + '<button class="lg-btn lg-plain" id="lg-import">导入</button>'
-          + '</div>';
+          + '<button class="lg-btn lg-plain" id="lg-edit">' + icon('edit') + '编辑本页</button>'
+          + '<span class="lg-foot-right">'
+          + '<button class="lg-btn lg-plain" id="lg-export" title="导出个人补充说明">' + icon('download') + '导出</button>'
+          + '<button class="lg-btn lg-plain" id="lg-import" title="导入补充说明 JSON">' + icon('upload') + '导入</button>'
+          + '</span></div>';
         ensureRoot().innerHTML = html;
         bindCommon();
 
         var tourBtn = root.querySelector('#lg-tour');
         if (tourBtn) tourBtn.onclick = function () { LG.tour.start(info.steps); };
+        var manualBtn = root.querySelector('#lg-manual');
+        if (manualBtn) manualBtn.onclick = function () {
+          openResource('docs/manual.html#' + info.manualAnchor);
+        };
+        root.querySelectorAll('.lg-attach').forEach(function (btn) {
+          btn.onclick = function () { openResource(btn.getAttribute('data-file')); };
+        });
         root.querySelector('#lg-edit').onclick = function () { renderEditor(page, info, md); };
         root.querySelector('#lg-export').onclick = exportCustom;
         root.querySelector('#lg-import').onclick = importCustom;
-        root.querySelectorAll('.lg-items li').forEach(function (li) {
-          li.onclick = function () {
-            var it = info.items[+li.getAttribute('data-idx')];
-            var target = document.querySelector(it.selector);
-            if (target) {
-              target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-              LG.guide.showTip(target, it.text, it, page);
-            } else {
-              LG.toast('未在当前页面找到该元素（选择器可能已失效）');
-            }
-          };
+        root.querySelectorAll('.lg-item').forEach(function (card) {
+          var it = info.items[+card.getAttribute('data-idx')];
+          card.querySelectorAll('.lg-mini').forEach(function (btn) {
+            btn.onclick = function () {
+              var act = btn.getAttribute('data-act');
+              if (act === 'locate') {
+                var target = document.querySelector(it.selector);
+                if (target) {
+                  target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                  LG.guide.showTip(target, it.text, it, page);
+                } else {
+                  LG.toast('未在当前页面找到该元素（选择器可能已失效）');
+                }
+              } else if (act === 'edit') {
+                editItem(page, it);
+              } else if (act === 'del') {
+                if (!window.confirm('删除这条补充说明？')) return;
+                LG.store.getCustom(page).then(function (cur) {
+                  var items = cur.items || [];
+                  items.splice(it._customIdx, 1);
+                  return LG.store.setCustom(page, { items: items });
+                }).then(function () {
+                  LG.toast('已删除');
+                  LG.guide.applyMarks();
+                  renderPage(page);
+                });
+              }
+            };
+          });
         });
         root.querySelectorAll('.lg-rel').forEach(function (a) {
           a.onclick = function () { LG.guide.gotoPage(a.getAttribute('data-page')); };
@@ -208,6 +281,34 @@
         renderPage(page);
       });
     };
+  }
+
+  /* 编辑单条补充说明（更新原条目，不新增） */
+  function editItem(page, item) {
+    LG.store.getPage(page).then(function (info) {
+      var html = headerHtml(info)
+        + '<div class="lg-body">'
+        + '<p class="lg-empty">编辑补充说明（选择器：<code>' + esc(item.selector) + '</code>）</p>'
+        + '<textarea id="lg-item-editor" spellcheck="false"></textarea></div>'
+        + '<div class="lg-foot"><button class="lg-btn lg-plain" id="lg-cancel">取消</button>'
+        + '<button class="lg-btn" id="lg-save">保存</button></div>';
+      ensureRoot().innerHTML = html;
+      root.querySelector('#lg-item-editor').value = item.text;
+      bindCommon();
+      root.querySelector('#lg-cancel').onclick = function () { renderPage(page); };
+      root.querySelector('#lg-save').onclick = function () {
+        var val = root.querySelector('#lg-item-editor').value;
+        LG.store.getCustom(page).then(function (cur) {
+          var items = cur.items || [];
+          if (items[item._customIdx]) items[item._customIdx].text = val;
+          return LG.store.setCustom(page, { items: items });
+        }).then(function () {
+          LG.toast('已保存');
+          LG.guide.applyMarks();
+          renderPage(page);
+        });
+      };
+    });
   }
 
   function download(name, text) {

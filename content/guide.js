@@ -21,9 +21,7 @@
     $tip.className = 'lg-tip';
     $tip.innerHTML = '<div class="lg-tip-text">' + LG.esc(text || '该元素暂无说明，可点击"补充说明"添加。') + '</div>'
       + '<div class="lg-tip-actions"><button class="lg-btn lg-plain" id="lg-tip-close">关闭</button>'
-      + (item && item._custom === undefined && text
-          ? '<button class="lg-btn lg-plain" id="lg-tip-edit">✎ 编辑</button>'
-          : '<button class="lg-btn lg-plain" id="lg-tip-edit">✎ 补充说明</button>')
+      + '<button class="lg-btn lg-plain" id="lg-tip-edit">' + (text ? '✎ 编辑' : '✎ 补充说明') + '</button>'
       + '</div>';
     document.body.appendChild($tip);
 
@@ -45,10 +43,15 @@
       $tip.querySelector('#lg-tip-cancel').onclick = hideTip;
       $tip.querySelector('#lg-tip-save').onclick = function () {
         var val = $tip.querySelector('#lg-tip-editor').value;
-        // 统一以"追加用户项"保存；用户项在内置项之后，点击命中时优先
         LG.store.getCustom(page).then(function (cur) {
           var items = cur.items || [];
-          items.push({ selector: selector, text: val });
+          if (item && item._customIdx !== undefined && items[item._customIdx]) {
+            // 编辑已有补充项：原地更新
+            items[item._customIdx].text = val;
+          } else {
+            // 内置项编辑或新补充：追加用户项（命中时用户项优先）
+            items.push({ selector: selector, text: val });
+          }
           return LG.store.setCustom(page, { items: items });
         }).then(function () {
           hideTip();
@@ -202,6 +205,7 @@
     setMode: setMode,
     gotoPage: gotoPage,
     showTip: showTip,
+    applyMarks: applyMarks,
     tourActive: false
   };
 })();

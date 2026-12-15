@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "XP 设备功能讲解助手",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "为 XP 系列短信网关的 Web 管理界面提供说明书级功能讲解：右侧/底部说明面板、聚光灯分步演示、字段气泡说明。",
   "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
