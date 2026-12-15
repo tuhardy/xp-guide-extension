@@ -315,7 +315,57 @@
       "summary": "Can be manually sent AT commands and calls (using the same input box), see Figure 4.4.5-1",
       "doc": "pages-en/terminal-at.md",
       "manualPage": 21,
-      "related": []
+      "related": [],
+      "items": [
+        {
+          "selector": "#select-all",
+          "text": "Port selection: check the ports (modules) to query. For troubleshooting, start with a single port."
+        },
+        {
+          "selector": "#at\\.AT",
+          "text": "AT command input: enter standard AT commands such as AT, AT+CPIN?, AT+CSQ, AT+CREG?."
+        },
+        {
+          "selector": "#cbi-button-send",
+          "text": "Send button: send the command to the module of the checked ports."
+        },
+        {
+          "selector": "#log-tbody",
+          "text": "Response log: execution status and responses per port. Use Clear to empty or Export to download."
+        }
+      ],
+      "steps": [
+        {
+          "element": "#select-all",
+          "side": "bottom",
+          "title": "Step 1: Select the port to query",
+          "description": "Check the target port (module). For troubleshooting, start with a single port to keep the response readable."
+        },
+        {
+          "element": "#at\\.AT",
+          "side": "bottom",
+          "title": "Step 2: Enter an AT command",
+          "description": "Start with AT to test module connectivity: OK means normal; no response means the module is unresponsive — check the port or reboot the module."
+        },
+        {
+          "element": "#cbi-button-send",
+          "side": "left",
+          "title": "Step 3: Click Send",
+          "description": "Click Send to send the command to the module. In guide mode, clicks only show explanations and never execute."
+        },
+        {
+          "element": "#log-tbody",
+          "side": "top",
+          "title": "Step 4: View the responses",
+          "description": "The list below shows each port's status and response. Use Clear to empty the log or Export to download it."
+        },
+        {
+          "element": "#at\\.AT",
+          "side": "bottom",
+          "title": "Step 5: Common diagnostic commands",
+          "description": "AT+CPIN? checks SIM detection (READY is normal); AT+CSQ checks signal strength (10–31 is usable, 99 means no signal); AT+CREG? checks network registration (0,1 or 0,5 means registered). Troubleshoot in this order: connectivity → SIM detection → signal → registration."
+        }
+      ]
     },
     "admin/sim/simCardStatus": {
       "title": "SIM Card Status",

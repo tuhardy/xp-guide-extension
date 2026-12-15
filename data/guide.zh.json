@@ -315,7 +315,57 @@
       "summary": "可手动发送AT指令及呼叫（共用同一个输入框），见图4.4.5-1",
       "doc": "pages/terminal-at.md",
       "manualPage": 25,
-      "related": []
+      "related": [],
+      "items": [
+        {
+          "selector": "#select-all",
+          "text": "端口选择：勾选要查询的端口（模块），排障时建议先只勾一个端口。"
+        },
+        {
+          "selector": "#at\\.AT",
+          "text": "AT 指令输入框：输入标准 AT 指令，如 AT、AT+CPIN?、AT+CSQ、AT+CREG?。"
+        },
+        {
+          "selector": "#cbi-button-send",
+          "text": "发送按钮：将指令下发到勾选端口的模块。"
+        },
+        {
+          "selector": "#log-tbody",
+          "text": "返回记录：各端口的指令执行状态与返回内容，可用 Clear 清空、Export 导出。"
+        }
+      ],
+      "steps": [
+        {
+          "element": "#select-all",
+          "side": "bottom",
+          "title": "第 1 步：选择要查询的端口",
+          "description": "勾选目标端口（模块）。排查问题时建议先只勾一个端口，便于看清返回结果。"
+        },
+        {
+          "element": "#at\\.AT",
+          "side": "bottom",
+          "title": "第 2 步：输入 AT 指令",
+          "description": "先输入 AT 测试模块连通性：正常应返回 OK，无返回则说明模块无响应，需检查端口或重启模块。"
+        },
+        {
+          "element": "#cbi-button-send",
+          "side": "left",
+          "title": "第 3 步：点击发送",
+          "description": "点击 Send 将指令下发到模块。说明模式下点击仅查看说明，不会真正发送。"
+        },
+        {
+          "element": "#log-tbody",
+          "side": "top",
+          "title": "第 4 步：查看返回结果",
+          "description": "下方列表显示各端口的状态与返回内容，Clear 可清空、Export 可导出记录。"
+        },
+        {
+          "element": "#at\\.AT",
+          "side": "bottom",
+          "title": "第 5 步：常用排障指令速查",
+          "description": "AT+CPIN? 查 SIM 卡识别（返回 READY 正常）；AT+CSQ 查信号强度（10–31 可用，99 无信号）；AT+CREG? 查网络注册（0,1 或 0,5 为已注册）。按“模块连通 → 卡识别 → 信号 → 注册”的顺序排查即可定位大部分问题。"
+        }
+      ]
     },
     "admin/sim/simCardStatus": {
       "title": "SIM 卡状态",
