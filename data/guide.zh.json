@@ -4,14 +4,14 @@
       "title": "状态信息",
       "summary": "查看设备当前状态，包括基本状态、WAN口状态、License信息，见图4.3.1-1",
       "doc": "pages/gateway-status.md",
-      "manualAnchor": "sec-4-3-1",
+      "manualPage": 13,
       "related": []
     },
     "admin/gateway/administrators/user": {
       "title": "管理员（用户与角色）",
       "summary": "1. 用户列表，可新增、编辑、删除用户",
       "doc": "pages/gateway-admin.md",
-      "manualAnchor": "sec-4-3-2",
+      "manualPage": 13,
       "related": [
         {
           "page": "admin/gateway/administrators/role",
@@ -23,7 +23,7 @@
       "title": "管理员（用户与角色）",
       "summary": "1. 用户列表，可新增、编辑、删除用户",
       "doc": "pages/gateway-admin.md",
-      "manualAnchor": "sec-4-3-2",
+      "manualPage": 13,
       "related": [
         {
           "page": "admin/gateway/administrators/user",
@@ -35,7 +35,7 @@
       "title": "网关设置（网络与高级）",
       "summary": "● 常规设置，可配置设备网络协议、IP地址、网关等，见图4.3.3-1",
       "doc": "pages/gateway-network.md",
-      "manualAnchor": "sec-4-3-3",
+      "manualPage": 14,
       "related": [
         {
           "page": "admin/gateway/gatewaySet/advanced_setting",
@@ -47,7 +47,7 @@
       "title": "网关设置（网络与高级）",
       "summary": "● 常规设置，可配置设备网络协议、IP地址、网关等，见图4.3.3-1",
       "doc": "pages/gateway-network.md",
-      "manualAnchor": "sec-4-3-3",
+      "manualPage": 14,
       "related": [
         {
           "page": "admin/gateway/gatewaySet/networkSet",
@@ -59,7 +59,7 @@
       "title": "系统版本（升级/备份/License）",
       "summary": "可对设备固件进行升级，见图4.3.4-1",
       "doc": "pages/gateway-version.md",
-      "manualAnchor": "sec-4-3-4",
+      "manualPage": 17,
       "related": [
         {
           "page": "admin/gateway/systemVersion/backups_reduction",
@@ -75,7 +75,7 @@
       "title": "系统版本（升级/备份/License）",
       "summary": "可对设备固件进行升级，见图4.3.4-1",
       "doc": "pages/gateway-version.md",
-      "manualAnchor": "sec-4-3-4",
+      "manualPage": 17,
       "related": [
         {
           "page": "admin/gateway/systemVersion/systemUpgrade",
@@ -91,7 +91,7 @@
       "title": "系统版本（升级/备份/License）",
       "summary": "可对设备固件进行升级，见图4.3.4-1",
       "doc": "pages/gateway-version.md",
-      "manualAnchor": "sec-4-3-4",
+      "manualPage": 17,
       "related": [
         {
           "page": "admin/gateway/systemVersion/systemUpgrade",
@@ -107,7 +107,7 @@
       "title": "系统工具（PING/抓包/自检）",
       "summary": "可手动ping或设置自动ping，见图4.3.5-1",
       "doc": "pages/gateway-tools.md",
-      "manualAnchor": "sec-4-3-5",
+      "manualPage": 19,
       "related": [
         {
           "page": "admin/gateway/systemTools/network_packet_capture",
@@ -123,7 +123,7 @@
       "title": "系统工具（PING/抓包/自检）",
       "summary": "可手动ping或设置自动ping，见图4.3.5-1",
       "doc": "pages/gateway-tools.md",
-      "manualAnchor": "sec-4-3-5",
+      "manualPage": 19,
       "related": [
         {
           "page": "admin/gateway/systemTools/ping",
@@ -139,7 +139,7 @@
       "title": "系统工具（PING/抓包/自检）",
       "summary": "可手动ping或设置自动ping，见图4.3.5-1",
       "doc": "pages/gateway-tools.md",
-      "manualAnchor": "sec-4-3-5",
+      "manualPage": 19,
       "related": [
         {
           "page": "admin/gateway/systemTools/ping",
@@ -155,7 +155,7 @@
       "title": "系统日志（告警/日志/监控）",
       "summary": "可查看告警信息及对告警信息进行处理，见图4.3.6-1",
       "doc": "pages/gateway-logs.md",
-      "manualAnchor": "sec-4-3-6",
+      "manualPage": 20,
       "related": [
         {
           "page": "admin/gateway/systemLog/log_file",
@@ -175,7 +175,7 @@
       "title": "系统日志（告警/日志/监控）",
       "summary": "可查看告警信息及对告警信息进行处理，见图4.3.6-1",
       "doc": "pages/gateway-logs.md",
-      "manualAnchor": "sec-4-3-6",
+      "manualPage": 20,
       "related": [
         {
           "page": "admin/gateway/systemLog/warn_log",
@@ -195,7 +195,7 @@
       "title": "系统日志（告警/日志/监控）",
       "summary": "可查看告警信息及对告警信息进行处理，见图4.3.6-1",
       "doc": "pages/gateway-logs.md",
-      "manualAnchor": "sec-4-3-6",
+      "manualPage": 20,
       "related": [
         {
           "page": "admin/gateway/systemLog/warn_log",
@@ -215,7 +215,7 @@
       "title": "系统日志（告警/日志/监控）",
       "summary": "可查看告警信息及对告警信息进行处理，见图4.3.6-1",
       "doc": "pages/gateway-logs.md",
-      "manualAnchor": "sec-4-3-6",
+      "manualPage": 20,
       "related": [
         {
           "page": "admin/gateway/systemLog/warn_log",
@@ -235,35 +235,35 @@
       "title": "系统重启",
       "summary": "重启，可配置设备重启功能，如定时重启或手动重启设备，见图4.3.7-1",
       "doc": "pages/gateway-restart.md",
-      "manualAnchor": "sec-4-3-7",
+      "manualPage": 21,
       "related": []
     },
     "admin/terminal/portStatus": {
       "title": "端口状态",
       "summary": "可查看所有端口状态，见图4.4.1-1",
       "doc": "pages/terminal-port-status.md",
-      "manualAnchor": "sec-4-4-1",
+      "manualPage": 22,
       "related": []
     },
     "admin/terminal/portSet/function_set": {
       "title": "端口设置",
       "summary": "● 常规设置，可修改端口配置，如网络类型、注册类型等，见图4.4.2-1",
       "doc": "pages/terminal-port-set.md",
-      "manualAnchor": "sec-4-4-2",
+      "manualPage": 22,
       "related": []
     },
     "admin/terminal/imeiSet": {
       "title": "IMEI 设置",
       "summary": "（1）端口IMEI,可修改端口IMEI，见图4.4.3-1",
       "doc": "pages/terminal-imei.md",
-      "manualAnchor": "sec-4-4-3",
+      "manualPage": 23,
       "related": []
     },
     "admin/terminal/ussd": {
       "title": "USSD 指令",
       "summary": "可手动发送USSD指令，勾选需要发送的终端，在弹出框里输入USSD指令，点击确定即可发送，见图4.4.4-1",
       "doc": "pages/terminal-ussd.md",
-      "manualAnchor": "sec-4-4-4",
+      "manualPage": 24,
       "related": [],
       "items": [
         {
@@ -314,21 +314,21 @@
       "title": "AT 指令",
       "summary": "可手动发送AT指令及呼叫（共用同一个输入框），见图4.4.5-1",
       "doc": "pages/terminal-at.md",
-      "manualAnchor": "sec-4-4-5",
+      "manualPage": 25,
       "related": []
     },
     "admin/sim/simCardStatus": {
       "title": "SIM 卡状态",
       "summary": "面板模式，可用面板模式查看卡状态（如余额），见图4.5.1-1。",
       "doc": "pages/sim-status.md",
-      "manualAnchor": "sec-4-5-1",
+      "manualPage": 25,
       "related": []
     },
     "admin/sim/simCardSet/function_set": {
       "title": "SIM 卡设置（功能/号码/APN）",
       "summary": "可对SIM卡进行设置，如启用/禁用，查看PIN码、短信中心号码等。见图4.5.2-1",
       "doc": "pages/sim-set.md",
-      "manualAnchor": "sec-4-5-2",
+      "manualPage": 26,
       "related": [
         {
           "page": "admin/sim/simCardSet/number",
@@ -344,7 +344,7 @@
       "title": "SIM 卡设置（功能/号码/APN）",
       "summary": "可对SIM卡进行设置，如启用/禁用，查看PIN码、短信中心号码等。见图4.5.2-1",
       "doc": "pages/sim-set.md",
-      "manualAnchor": "sec-4-5-2",
+      "manualPage": 26,
       "related": [
         {
           "page": "admin/sim/simCardSet/function_set",
@@ -360,7 +360,7 @@
       "title": "SIM 卡设置（功能/号码/APN）",
       "summary": "可对SIM卡进行设置，如启用/禁用，查看PIN码、短信中心号码等。见图4.5.2-1",
       "doc": "pages/sim-set.md",
-      "manualAnchor": "sec-4-5-2",
+      "manualPage": 26,
       "related": [
         {
           "page": "admin/sim/simCardSet/function_set",
@@ -376,14 +376,14 @@
       "title": "卡余额查询",
       "summary": "可对SIM卡进行相关的余额设置，见图4.5.3-1",
       "doc": "pages/sim-balance.md",
-      "manualAnchor": "sec-4-5-3",
+      "manualPage": 29,
       "related": []
     },
     "admin/cheka/chekaManage/lock": {
       "title": "切卡配置（锁卡/分时）",
       "summary": "（1）锁卡条件，可配置锁卡策略，如SIM卡在线时长、短信发送数、短信发送失败数等，见图4.6.1-1",
       "doc": "pages/cheka-config.md",
-      "manualAnchor": "sec-4-6-1",
+      "manualPage": 30,
       "related": [
         {
           "page": "admin/cheka/chekaManage/sim",
@@ -395,7 +395,7 @@
       "title": "切卡配置（锁卡/分时）",
       "summary": "（1）锁卡条件，可配置锁卡策略，如SIM卡在线时长、短信发送数、短信发送失败数等，见图4.6.1-1",
       "doc": "pages/cheka-config.md",
-      "manualAnchor": "sec-4-6-1",
+      "manualPage": 30,
       "related": [
         {
           "page": "admin/cheka/chekaManage/lock",
@@ -407,7 +407,7 @@
       "title": "防封策略（模拟上网/短信互发）",
       "summary": "可配置SIM卡消耗流量，达到模拟上网的效果，见图4.6.2-1",
       "doc": "pages/cheka-anti.md",
-      "manualAnchor": "sec-4-6-2",
+      "manualPage": 31,
       "related": [
         {
           "page": "admin/cheka/antiSealingStrategy/sms_exchange",
@@ -419,7 +419,7 @@
       "title": "防封策略（模拟上网/短信互发）",
       "summary": "可配置SIM卡消耗流量，达到模拟上网的效果，见图4.6.2-1",
       "doc": "pages/cheka-anti.md",
-      "manualAnchor": "sec-4-6-2",
+      "manualPage": 31,
       "related": [
         {
           "page": "admin/cheka/antiSealingStrategy/simulate_internet_access",
@@ -435,14 +435,14 @@
       "title": "短信控制",
       "summary": "可对SIM卡的短信和彩信的发送数进行控制，见图4.6.3-1",
       "doc": "pages/cheka-sms-control.md",
-      "manualAnchor": "sec-4-6-3",
+      "manualPage": 32,
       "related": []
     },
     "admin/sms/smsSet/general_settings": {
       "title": "短信设置（常规/HTTP/SMPP）",
       "summary": "● 可对短信进行配置，如发送超时、字符集、发送超时等，见图4.7.1-1",
       "doc": "pages/sms-set.md",
-      "manualAnchor": "sec-4-7-1",
+      "manualPage": 34,
       "related": [
         {
           "page": "admin/sms/smsSet/smpp",
@@ -454,7 +454,7 @@
       "title": "短信设置（常规/HTTP/SMPP）",
       "summary": "● 可对短信进行配置，如发送超时、字符集、发送超时等，见图4.7.1-1",
       "doc": "pages/sms-set.md",
-      "manualAnchor": "sec-4-7-1",
+      "manualPage": 34,
       "related": [
         {
           "page": "admin/sms/smsSet/general_settings",
@@ -472,7 +472,7 @@
       "title": "发送短信与端口测试",
       "summary": "● 短信发送，可配置自动发送指定短信到指定联系人，见图4.7.2-1",
       "doc": "pages/sms-send.md",
-      "manualAnchor": "sec-4-7-2",
+      "manualPage": 35,
       "related": [
         {
           "page": "admin/sms/sendSms/port_test",
@@ -532,7 +532,7 @@
       "title": "发送短信与端口测试",
       "summary": "● 短信发送，可配置自动发送指定短信到指定联系人，见图4.7.2-1",
       "doc": "pages/sms-send.md",
-      "manualAnchor": "sec-4-7-2",
+      "manualPage": 35,
       "related": [
         {
           "page": "admin/sms/sendSms/sending_data",
@@ -548,7 +548,7 @@
       "title": "接收短信（状态/收件箱）",
       "summary": "可查看接收到的短信，点击终端名或总接收短信数可跳转到单张SIM卡短信接收详情，见图4.7.3-1",
       "doc": "pages/sms-recv.md",
-      "manualAnchor": "sec-4-7-3",
+      "manualPage": 37,
       "related": [
         {
           "page": "admin/sms/receiveSms/inbox",
@@ -560,7 +560,7 @@
       "title": "接收短信（状态/收件箱）",
       "summary": "可查看接收到的短信，点击终端名或总接收短信数可跳转到单张SIM卡短信接收详情，见图4.7.3-1",
       "doc": "pages/sms-recv.md",
-      "manualAnchor": "sec-4-7-3",
+      "manualPage": 37,
       "related": [
         {
           "page": "admin/sms/receiveSms/receive_status",
@@ -572,14 +572,14 @@
       "title": "IMFS 短信服务器",
       "summary": "可配置连接IMFS服务器，接收服务器下发的短信或上报短信到服务器等，见图4.7.5-1",
       "doc": "pages/sms-imfs.md",
-      "manualAnchor": "sec-4-7-5",
+      "manualPage": 38,
       "related": []
     },
     "admin/sms/mmsDispatcher/send_mms": {
       "title": "彩信收发",
       "summary": "可手动发送彩信，见图4.7.6-1",
       "doc": "pages/sms-mms.md",
-      "manualAnchor": "sec-4-7-6",
+      "manualPage": 39,
       "related": [
         {
           "page": "admin/sms/mmsDispatcher/mms_settings",
@@ -591,7 +591,7 @@
       "title": "彩信收发",
       "summary": "可手动发送彩信，见图4.7.6-1",
       "doc": "pages/sms-mms.md",
-      "manualAnchor": "sec-4-7-6",
+      "manualPage": 39,
       "related": [
         {
           "page": "admin/sms/mmsDispatcher/send_mms",
@@ -603,7 +603,7 @@
       "title": "短信过滤（规则/垃圾箱）",
       "summary": "可配置过滤的短信，如黑名单、敏感词等，见图4.7.6-1",
       "doc": "pages/sms-filter.md",
-      "manualAnchor": "sec-4-7-6-2",
+      "manualPage": 40,
       "related": [
         {
           "page": "admin/sms/smsFilter/receive_status",
@@ -619,7 +619,7 @@
       "title": "短信过滤（规则/垃圾箱）",
       "summary": "可配置过滤的短信，如黑名单、敏感词等，见图4.7.6-1",
       "doc": "pages/sms-filter.md",
-      "manualAnchor": "sec-4-7-6-2",
+      "manualPage": 40,
       "related": [
         {
           "page": "admin/sms/smsFilter/general_settings",
@@ -635,7 +635,7 @@
       "title": "短信过滤（规则/垃圾箱）",
       "summary": "可配置过滤的短信，如黑名单、敏感词等，见图4.7.6-1",
       "doc": "pages/sms-filter.md",
-      "manualAnchor": "sec-4-7-6-2",
+      "manualPage": 40,
       "related": [
         {
           "page": "admin/sms/smsFilter/general_settings",
@@ -651,14 +651,14 @@
       "title": "短信统计",
       "summary": "可查看所有卡的短信（彩信）统计，如发送数、接收数、过滤数、发送成功数、发送失败数等，见图4.8.1-1",
       "doc": "pages/report-sms.md",
-      "manualAnchor": "sec-4-8-1",
+      "manualPage": 41,
       "related": []
     },
     "admin/report/exSmsStatistics": {
       "title": "互发短信统计",
       "summary": "可查看所有卡的互发统计，如发送数、接收数、发送成功数、发送失败数等，见图4.8.1-2",
       "doc": "pages/report-ex.md",
-      "manualAnchor": "sec-4-8-2",
+      "manualPage": 41,
       "related": []
     },
     "admin/sim/autoTopUp": {

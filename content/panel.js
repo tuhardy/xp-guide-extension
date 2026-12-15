@@ -146,8 +146,9 @@
         if (info.steps.length) {
           html += '<button class="lg-btn lg-tour" id="lg-tour">' + icon('play') + '开始演示<span class="lg-tour-count">' + info.steps.length + ' 步</span></button>';
         }
-        if (info.manualAnchor) {
-          html += '<button class="lg-btn lg-plain" id="lg-manual" title="在完整说明书中查看本页对应章节">'
+        if (info.manualPage) {
+          html += '<button class="lg-btn lg-plain" id="lg-manual" title="在原始说明书 PDF 中查看本页对应位置（第 '
+            + info.manualPage + ' 页）">'
             + icon('file') + '说明书原文' + icon('external') + '</button>';
         }
         html += '</div>';
@@ -202,7 +203,7 @@
         if (tourBtn) tourBtn.onclick = function () { LG.tour.start(info.steps); };
         var manualBtn = root.querySelector('#lg-manual');
         if (manualBtn) manualBtn.onclick = function () {
-          openResource('docs/manual.html#' + info.manualAnchor);
+          openResource('docs/xp-manual.pdf#page=' + info.manualPage);
         };
         root.querySelectorAll('.lg-attach').forEach(function (btn) {
           btn.onclick = function () { openResource(btn.getAttribute('data-file')); };

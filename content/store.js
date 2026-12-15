@@ -83,7 +83,7 @@
             summary: custom.summary !== undefined ? custom.summary : (base.summary || ''),
             doc: custom.doc !== undefined ? custom.doc : null, // 用户编辑的正文原文
             docPath: base.doc || null,                          // 内置正文文件路径
-            manualAnchor: base.manualAnchor || null,
+            manualPage: base.manualPage || null,
             items: builtInItems.concat(customItems),
             steps: base.steps || [],
             related: base.related || [],
