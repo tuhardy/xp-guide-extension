@@ -39,6 +39,37 @@
         .then(function (j) { builtIn[lang] = j; return j; });
     },
 
+    /* 全文搜索索引：所有页面正文 + 摘要 + 字段说明，按语言懒加载并缓存 */
+    buildSearchIndex: (function () {
+      var cache = {};   // { lang: Promise<entries> }
+      var docCache = {}; // docPath -> Promise<text>（同组页面共享文档，避免重复加载）
+      return function () {
+        var lang = currentLang();
+        if (cache[lang]) return cache[lang];
+        cache[lang] = this.loadBuiltIn().then(function (bi) {
+          var entries = Object.keys(bi.pages || {});
+          return Promise.all(entries.map(function (p) {
+            var info = bi.pages[p];
+            var base = {
+              page: p,
+              title: info.title || p,
+              summary: info.summary || '',
+              items: (info.items || []).map(function (it) { return it.text; }).join(' '),
+              text: ''
+            };
+            if (!info.doc) return base;
+            if (!docCache[info.doc]) {
+              docCache[info.doc] = fetch(chrome.runtime.getURL('data/' + info.doc))
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .catch(function () { return ''; });
+            }
+            return docCache[info.doc].then(function (md) { base.text = md; return base; });
+          }));
+        });
+        return cache[lang];
+      };
+    })(),
+
     // 用户自定义按 host 隔离：{ "<host>": { "<page>": {doc, summary, items} } }
     getCustomAll: function () {
       return storageGet(CUSTOM_KEY).then(function (v) { return v || {}; });
