@@ -119,7 +119,12 @@
     getPage: function (page) {
       var self = this;
       return this.loadBuiltIn().then(function (bi) {
-        var base = (bi.pages || {})[page] || {};
+        var base = (bi.pages || {})[page];
+        // 父级菜单 URL（alias 组）：回落到默认子页的说明
+        if (!base && bi.aliases && bi.aliases[page]) {
+          base = (bi.pages || {})[bi.aliases[page]];
+        }
+        base = base || {};
         return self.getCustom(page).then(function (custom) {
           var builtInItems = (base.items || []).map(function (it) {
             return { selector: it.selector, text: it.text, _src: 'builtin' };

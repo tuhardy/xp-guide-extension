@@ -768,6 +768,28 @@
       ]
     }
   },
+  "aliases": {
+    "admin/gateway": "admin/gateway/statusInfo",
+    "admin/gateway/administrators": "admin/gateway/administrators/user",
+    "admin/gateway/gatewaySet": "admin/gateway/gatewaySet/networkSet",
+    "admin/gateway/systemVersion": "admin/gateway/systemVersion/systemUpgrade",
+    "admin/gateway/systemTools": "admin/gateway/systemTools/ping",
+    "admin/gateway/systemLog": "admin/gateway/systemLog/warn_log",
+    "admin/terminal": "admin/terminal/portStatus",
+    "admin/terminal/portSet": "admin/terminal/portSet/function_set",
+    "admin/sim": "admin/sim/simCardStatus",
+    "admin/sim/simCardSet": "admin/sim/simCardSet/function_set",
+    "admin/cheka": "admin/cheka/chekaManage/lock",
+    "admin/cheka/chekaManage": "admin/cheka/chekaManage/lock",
+    "admin/cheka/antiSealingStrategy": "admin/cheka/antiSealingStrategy/simulate_internet_access",
+    "admin/sms": "admin/sms/smsSet/general_settings",
+    "admin/sms/smsSet": "admin/sms/smsSet/general_settings",
+    "admin/sms/sendSms": "admin/sms/sendSms/sending_data",
+    "admin/sms/receiveSms": "admin/sms/receiveSms/receive_status",
+    "admin/sms/mmsDispatcher": "admin/sms/mmsDispatcher/send_mms",
+    "admin/sms/smsFilter": "admin/sms/smsFilter/general_settings",
+    "admin/report": "admin/report/smsStatistics"
+  },
   "home": {
     "title": "XP Device Overview & First-time Setup",
     "doc": "pages-en/home.md"
