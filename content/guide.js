@@ -120,7 +120,9 @@
     }
   }
 
-  /* 跳转到指定功能页：优先模拟点击左侧菜单（走设备 SPA），失败则整页跳转 */
+  /* 跳转到指定功能页：优先模拟点击左侧菜单（走设备 SPA）；
+   * 菜单未命中时，借设备自身的 popstate 处理（spaPopState → loadContent）完成
+   * SPA 导航——任何情况下都不整页刷新，说明模式状态始终保留。 */
   function gotoPage(page) {
     var path = '/cgi-bin/luci/' + page;
     var links = document.querySelectorAll('#mainmenu a[href]');
@@ -131,7 +133,9 @@
         return;
       }
     }
-    location.href = path;
+    // 设备 spaPopState(ev) 在 ev.state.url 存在时调用 loadContent 局部刷新
+    history.pushState({ url: path }, '', path);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: { url: path } }));
   }
 
   /* ---------------- 全局事件 ---------------- */
