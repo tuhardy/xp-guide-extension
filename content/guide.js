@@ -19,9 +19,9 @@
     hideTip();
     $tip = document.createElement('div');
     $tip.className = 'lg-tip';
-    $tip.innerHTML = '<div class="lg-tip-text">' + LG.esc(text || '该元素暂无说明，可点击"补充说明"添加。') + '</div>'
-      + '<div class="lg-tip-actions"><button class="lg-btn lg-plain" id="lg-tip-close">关闭</button>'
-      + '<button class="lg-btn lg-plain" id="lg-tip-edit">' + (text ? '✎ 编辑' : '✎ 补充说明') + '</button>'
+    $tip.innerHTML = '<div class="lg-tip-text">' + LG.esc(text || LG.t('noTipText')) + '</div>'
+      + '<div class="lg-tip-actions"><button class="lg-btn lg-plain" id="lg-tip-close">' + LG.t('close') + '</button>'
+      + '<button class="lg-btn lg-plain" id="lg-tip-edit">' + (text ? LG.t('edit') : LG.t('addNote')) + '</button>'
       + '</div>';
     document.body.appendChild($tip);
 
@@ -36,10 +36,10 @@
     $tip.querySelector('#lg-tip-edit').onclick = function () {
       var oldText = text || '';
       var selector = item ? item.selector : uniqueSelector(target);
-      $tip.innerHTML = '<div class="lg-tip-text">元素说明（选择器：<code>' + LG.esc(selector) + '</code>）</div>'
+      $tip.innerHTML = '<div class="lg-tip-text">' + LG.t('tipSelector') + '<code>' + LG.esc(selector) + '</code>）</div>'
         + '<textarea class="lg-tip-editor" id="lg-tip-editor">' + LG.esc(oldText) + '</textarea>'
-        + '<div class="lg-tip-actions"><button class="lg-btn lg-plain" id="lg-tip-cancel">取消</button>'
-        + '<button class="lg-btn" id="lg-tip-save">保存</button></div>';
+        + '<div class="lg-tip-actions"><button class="lg-btn lg-plain" id="lg-tip-cancel">' + LG.t('cancel') + '</button>'
+        + '<button class="lg-btn" id="lg-tip-save">' + LG.t('save') + '</button></div>';
       $tip.querySelector('#lg-tip-cancel').onclick = hideTip;
       $tip.querySelector('#lg-tip-save').onclick = function () {
         var val = $tip.querySelector('#lg-tip-editor').value;
@@ -106,9 +106,9 @@
     LG.tour.stop();
     hideTip();
     if (on) {
-      if (!LG.layout.mount()) { LG.toast('页面结构异常，无法挂载说明面板'); guideMode = false; return; }
+      if (!LG.layout.mount()) { LG.toast(LG.t('mountFail')); guideMode = false; return; }
       LG.banner.show();
-      LG.toast('已进入说明模式，本模式仅用于辅助说明设备功能');
+      LG.toast(LG.t('toastEnter'));
       currentPage = LG.pageKey();
       applyMarks();
       LG.panel.renderPage(currentPage);
@@ -190,7 +190,7 @@
     badge.className = 'lg-badge';
     badge.textContent = '?';
     brand.appendChild(badge);
-    brand.title = '点击进入/退出说明模式';
+    brand.title = LG.t('logoTitle');
   }
 
   /* ---------------- 启动 ---------------- */

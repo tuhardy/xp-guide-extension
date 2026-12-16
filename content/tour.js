@@ -11,11 +11,11 @@
   LG.tour = {
     start: function (steps) {
       var driverFn = window.driver && window.driver.js && window.driver.js.driver;
-      if (!driverFn) { LG.toast('演示组件未加载'); return; }
+      if (!driverFn) { LG.toast(LG.t('tourNoLib')); return; }
       var usable = steps.filter(function (s) {
         try { return document.querySelector(s.element); } catch (e) { return false; }
       });
-      if (!usable.length) { LG.toast('本页演示步骤的元素未找到，请检查 steps 选择器'); return; }
+      if (!usable.length) { LG.toast(LG.t('tourNoEl')); return; }
       LG.guide.tourActive = true;
       active = driverFn({
         showProgress: true,
@@ -23,9 +23,9 @@
         overlayOpacity: 0.6,
         stagePadding: 8,
         stageRadius: 8,
-        nextBtnText: '下一步',
-        prevBtnText: '上一步',
-        doneBtnText: '完成',
+        nextBtnText: LG.t('next'),
+        prevBtnText: LG.t('prev'),
+        doneBtnText: LG.t('done'),
         progressText: '{{current}} / {{total}}',
         steps: usable.map(function (s) {
           return {
