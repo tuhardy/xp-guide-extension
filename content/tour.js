@@ -12,10 +12,14 @@
     start: function (steps) {
       var driverFn = window.driver && window.driver.js && window.driver.js.driver;
       if (!driverFn) { LG.toast(LG.t('tourNoLib')); return; }
-      var usable = steps.filter(function (s) {
-        try { return document.querySelector(s.element); } catch (e) { return false; }
+      var usable = [];
+      steps.forEach(function (s, index) {
+        try {
+          if (document.querySelector(s.element)) usable.push({ step: s, index: index });
+        } catch (e) {}
       });
       if (!usable.length) { LG.toast(LG.t('tourNoEl')); return; }
+      if (active) { active.destroy(); active = null; }
       LG.guide.tourActive = true;
       active = driverFn({
         showProgress: true,
@@ -27,15 +31,22 @@
         prevBtnText: LG.t('prev'),
         doneBtnText: LG.t('done'),
         progressText: '{{current}} / {{total}}',
-        steps: usable.map(function (s) {
+        steps: usable.map(function (entry) {
+          var s = entry.step;
           return {
             element: s.element,
             popover: { title: s.title, description: s.description, side: s.side || 'right', align: 'start' }
           };
         }),
+        onHighlighted: function () {
+          if (!active || !LG.panel.setTourStep) return;
+          var entry = usable[active.getActiveIndex()];
+          if (entry) LG.panel.setTourStep(entry.index);
+        },
         onDestroyed: function () {
           LG.guide.tourActive = false;
           active = null;
+          if (LG.panel.clearTourStep) LG.panel.clearTourStep();
         }
       });
       active.drive();

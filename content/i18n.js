@@ -12,11 +12,32 @@
     homeTitle: { zh: '设备总览与首次使用', en: 'Overview & first-time setup' },
     searchingIndex: { zh: '正在构建全文搜索索引…', en: 'Building full-text search index…' },
     emptyDoc: {
-      zh: '本页暂无说明，可点击底部"编辑本页"补充，或在左侧菜单选择具体功能页。',
-      en: 'No guide for this page yet. Click "Edit page" below to add notes, or select a feature page from the menu.'
+      zh: '本页暂无说明，可在"更多操作 → 编辑本页"补充，或在左侧菜单选择具体功能页。',
+      en: 'No guide for this page yet. Use "More actions → Edit page" to add notes, or select a feature page from the menu.'
     },
     startTour: { zh: '开始演示', en: 'Start tour' },
     stepsUnit: { zh: '步', en: 'steps' },
+    stepsTitle: { zh: '操作步骤', en: 'Steps' },
+    contentTabs: { zh: '本页说明分类', en: 'Guide sections' },
+    guideTab: { zh: '图解说明', en: 'Guide' },
+    itemsTab: { zh: '字段解释', en: 'Fields' },
+    resourcesTab: { zh: '资料', en: 'Resources' },
+    moreActions: { zh: '更多操作', en: 'More actions' },
+    customLocal: { zh: '补充内容保存在本浏览器', en: 'Custom notes stay in this browser' },
+    selectorDetails: { zh: '元素选择器', en: 'Element selector' },
+    manualPage: { zh: '第 N 页', en: 'Page N' },
+    emptyItems: {
+      zh: '本页暂无字段说明。点击设备页面中的元素，可查看或补充说明。',
+      en: 'No field notes for this page yet. Click an element on the device page to view or add a note.'
+    },
+    emptyResources: {
+      zh: '本页暂无原文、附件或相关页面。',
+      en: 'No manual references, attachments, or related pages for this page.'
+    },
+    emptyDetail: {
+      zh: '本页目前只有简要说明，暂无更多图文内容。',
+      en: 'This page currently has a summary only; no detailed illustrated guide is available.'
+    },
     manualOriginal: { zh: '说明书原文', en: 'Manual (PDF)' },
     manualTitle: {
       zh: '在原始说明书 PDF 中查看本页对应位置（第 N 页）',
