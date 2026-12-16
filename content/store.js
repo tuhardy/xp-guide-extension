@@ -48,7 +48,7 @@
         if (cache[lang]) return cache[lang];
         cache[lang] = this.loadBuiltIn().then(function (bi) {
           var entries = Object.keys(bi.pages || {});
-          return Promise.all(entries.map(function (p) {
+          var tasks = entries.map(function (p) {
             var info = bi.pages[p];
             var base = {
               page: p,
@@ -64,7 +64,18 @@
                 .catch(function () { return ''; });
             }
             return docCache[info.doc].then(function (md) { base.text = md; return base; });
-          }));
+          });
+          // 帮助首页（产品概述/规格/安全/接线/登录/顶栏说明）也纳入全文索引
+          if (bi.home && bi.home.doc) {
+            var homeBase = { page: '__home__', title: bi.home.title, summary: '', items: '', text: '' };
+            if (!docCache[bi.home.doc]) {
+              docCache[bi.home.doc] = fetch(chrome.runtime.getURL('data/' + bi.home.doc))
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .catch(function () { return ''; });
+            }
+            tasks.push(docCache[bi.home.doc].then(function (md) { homeBase.text = md; return homeBase; }));
+          }
+          return Promise.all(tasks);
         });
         return cache[lang];
       };

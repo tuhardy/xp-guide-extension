@@ -9,6 +9,7 @@
   var STR = {
     searchPlaceholder: { zh: '搜索全部页面说明…', en: 'Search all pages…' },
     searchNone: { zh: '未找到匹配说明', en: 'No matches found' },
+    homeTitle: { zh: '设备总览与首次使用', en: 'Overview & first-time setup' },
     searchingIndex: { zh: '正在构建全文搜索索引…', en: 'Building full-text search index…' },
     emptyDoc: {
       zh: '本页暂无说明，可点击底部"编辑本页"补充，或在左侧菜单选择具体功能页。',

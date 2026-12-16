@@ -23,6 +23,7 @@
   /* 统一图标系统：单一线性 SVG（feather 风格，stroke 1.8），不用 emoji 充当图标 */
   var ICON_PATHS = {
     book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
     play: '<polygon points="6 4 20 12 6 20 6 4"/>',
     search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>',
     x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
@@ -92,6 +93,7 @@
     return '<div class="lg-head">'
       + '<span class="lg-title">' + icon('book') + esc(info.title) + '</span>'
       + '<span class="lg-head-btns">'
+      + '<button class="lg-iconbtn" id="lg-home" title="' + esc(LG.t('homeTitle')) + '" aria-label="home">' + icon('home') + '</button>'
       + '<button class="lg-iconbtn" id="lg-layout" title="' + esc(LG.t('layoutTitle')) + '" aria-label="dock">' + icon('swap') + '</button>'
       + '<button class="lg-iconbtn" id="lg-quit" title="' + esc(LG.t('quitTitle')) + '" aria-label="quit">' + icon('x') + '</button>'
       + '</span></div>'
@@ -102,6 +104,7 @@
   function bindCommon() {
     root.querySelector('#lg-quit').onclick = function () { LG.guide.setMode(false); };
     root.querySelector('#lg-layout').onclick = function () { LG.layout.toggle(); };
+    root.querySelector('#lg-home').onclick = function () { renderHome(); };
     bindSearch();
   }
 
@@ -165,7 +168,9 @@
             box.style.display = 'none';
             input.value = '';
             pendingFlash = terms[0];
-            LG.guide.gotoPage(item.getAttribute('data-page'));
+            var p = item.getAttribute('data-page');
+            if (p === '__home__') renderHome();
+            else LG.guide.gotoPage(p);
           };
         });
       });
